@@ -1498,7 +1498,8 @@ const tanggalCocok = barisTanggal.match(
 
 const tanggal = tanggalCocok ? tanggalCocok[0] : "";
 
-// Bank berada setelah tanggal dan waktu
+
+// Ambil bank dari baris tanggal atau baris berikutnya
 let bank = "";
 
 const sisaBarisTanggal = barisTanggal.replace(
@@ -1507,7 +1508,19 @@ const sisaBarisTanggal = barisTanggal.replace(
 ).trim();
 
 if (sisaBarisTanggal) {
-  bank = sisaBarisTanggal.split(/\s+/)[0];
+  bank = sisaBarisTanggal;
+} else {
+  const posisiTanggal = barisBagian.indexOf(barisTanggal);
+
+  for (let j = posisiTanggal + 1; j < barisBagian.length; j++) {
+    const nilai = barisBagian[j].trim();
+
+    if (!nilai) continue;
+    if (/^\d{6,20}$/.test(nilai)) break;
+
+    bank = nilai;
+    break;
+  }
 }
 
     // Hapus tanggal dan waktu dari daftar baris
