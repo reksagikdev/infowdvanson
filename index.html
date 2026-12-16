@@ -1460,17 +1460,16 @@ return [
 }
 
 
+
+
 function formatDataBantu(teks, catatan, worker) {
-  const polaTanggal = /^\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}:\d{2}\s*$/i;
+  const polaTanggal = /^\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}(?::\d{2})?\s*/i;
 
   const baris = teks.split(/\r?\n/);
   const awalData = [];
 
-  // Cari awal setiap transaksi
-  baris.forEach((barisData, index) => {
-    if (polaTanggal.test(barisData)) {
-      awalData.push(index);
-    }
+  baris.forEach((b, index) => {
+    if (polaTanggal.test(b)) awalData.push(index);
   });
 
   if (awalData.length === 0 && teks.trim()) {
@@ -1483,61 +1482,75 @@ function formatDataBantu(teks, catatan, worker) {
     const mulai = awalData[i];
     const selesai = awalData[i + 1] ?? baris.length;
     const bagian = baris.slice(mulai, selesai).join("\n");
-    const barisBagian = bagian.split(/\r?\n/);
+    const barisBagian = bagian
+      .split(/\r?\n/)
+      .map(b => b.trim())
+      .filter(Boolean);
 
-    // Ambil tanggal
-    const tanggalCocok = bagian.match(
-      /\b\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\b/i
-    );
+// Tanggal dan bank dari baris pertama
+const barisTanggal = barisBagian.find(b => polaTanggal.test(b)) || "";
 
-    const tanggal = tanggalCocok ? tanggalCocok[0] : "";
+const tanggalCocok = barisTanggal.match(
+  /\b\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\b/i
+);
 
-    // Ambil ID, nama rekening, dan bank
-    let id = "";
-    let nama = "";
-    let bank = "";
+const tanggal = tanggalCocok ? tanggalCocok[0] : "";
 
-    for (const barisData of barisBagian) {
-      const kolom = barisData.trim().split(/\t+/);
+// Bank berada setelah tanggal dan waktu
+let bank = "";
 
-      if (
-        kolom.length >= 3 &&
-        /^[a-zA-Z0-9_-]{2,50}$/.test(kolom[0].trim())
-      ) {
-        id = kolom[0].trim();
-        nama = kolom[1].trim();
-        bank = kolom[2].trim();
-        break;
-      }
-    }
+const sisaBarisTanggal = barisTanggal.replace(
+  /^\s*\d{1,2}\s+(?:Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}(?::\d{2})?\s*/i,
+  ""
+).trim();
 
-    // Ambil nomor rekening
-    let nomorRekening = "";
+if (sisaBarisTanggal) {
+  bank = sisaBarisTanggal.split(/\s+/)[0];
+}
 
-    for (const barisData of barisBagian) {
-      const nilai = barisData.trim();
+    // Hapus tanggal dan waktu dari daftar baris
+    const data = barisBagian.filter(b => !polaTanggal.test(b));
 
-      if (/^\d{6,20}$/.test(nilai)) {
-        nomorRekening = nilai;
-        break;
-      }
-    }
+    // Cari nomor rekening
+    const posisiNomor = data.findIndex(b => /^\d{6,20}$/.test(b));
+    const nomorRekening = posisiNomor !== -1 ? data[posisiNomor] : "";
 
-    // Ambil nominal
+    // Nama rekening: baris teks tepat setelah nomor rekening
+    const nama = posisiNomor !== -1 && data[posisiNomor + 1]
+      ? data[posisiNomor + 1]
+      : "";
+
+    // Nominal
     let nominal = "";
 
-    for (const barisData of barisBagian) {
-      const cocok = barisData.trim().match(
-        /^\d{1,3}(?:[.,]\d{3})+$/
-      );
-
-      if (cocok) {
-        nominal = cocok[0];
+    for (const b of data) {
+      if (/^\d{1,3}(?:[.,]\d{3})+$/.test(b)) {
+        nominal = b;
         break;
       }
     }
 
-    // Ambil status transaksi
+    // ID: cari dari bagian setelah nominal
+    let id = "";
+
+    const posisiNominal = data.findIndex(b => b === nominal);
+
+    if (posisiNominal !== -1) {
+      for (let j = posisiNominal + 1; j < data.length; j++) {
+        const nilai = data[j];
+
+        if (
+          /^[a-zA-Z0-9_-]{2,50}$/.test(nilai) &&
+          !/^MINI-/i.test(nilai) &&
+          !/^01[a-f0-9-]{20,}$/i.test(nilai)
+        ) {
+          id = nilai;
+          break;
+        }
+      }
+    }
+
+    // Status
     const statusCocok = bagian.match(
       /\b(PENDING|SUCCESS|FAILED|PROCESSING)\b/i
     );
@@ -1547,14 +1560,14 @@ function formatDataBantu(teks, catatan, worker) {
       : "";
 
     if (id || nama || bank || nomorRekening || nominal || tanggal) {
-daftarHasil.push([
-  "ID : " + id,
-  "Nama Rekening : " + nama,
-  "Bank : " + bank,
-  "Nomor Rekening : `" + nomorRekening + "`",
-  "Nominal : `" + nominal + "`",
-  "Keterangan : VANSON " + status + " " + tanggal.toUpperCase() + " SUDAH DIMANUALKAN"
-].join("\n"));
+      daftarHasil.push([
+        "ID : " + id,
+        "Nama Rekening : " + nama,
+        "Bank : " + bank,
+        "Nomor Rekening : `" + nomorRekening + "`",
+        "Nominal : `" + nominal + "`",
+        "Keterangan : VANSON " + status + " " + tanggal.toUpperCase() + " SUDAH DIMANUALKAN"
+      ].join("\n"));
     }
   }
 
@@ -1571,7 +1584,7 @@ daftarHasil.push([
     hasil += (hasil ? "\n\n" : "") + catatan.trim();
   }
 
-  if (hasil && !hasil.includes(worker)) {
+  if (hasil && worker && !hasil.includes(worker)) {
     hasil += "\n" + worker;
   }
 
