@@ -1488,7 +1488,9 @@ function formatDataBantu(teks, catatan, worker) {
       .filter(Boolean);
 
 // Tanggal dan bank dari baris pertama
-const barisTanggal = barisBagian.find(b => polaTanggal.test(b)) || "";
+const barisTanggal = barisBagian.find(b =>
+  /^\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}(?::\d{2})?/i.test(b)
+) || "";
 
 const tanggalCocok = barisTanggal.match(
   /\b\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\b/i
