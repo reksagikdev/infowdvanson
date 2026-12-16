@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081426">
+  <title>KENDALA WD VANSON</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+
+
+<style>
+/* =========================================
+   KENDALA WD VANSON
+   DEEP NAVY PREMIUM THEME
+========================================= */
+
+:root {
+  --bg: #030b18;
+  --bg-soft: #06152a;
+  --panel: #081a31;
+  --panel-light: #0b2340;
+
+  --blue: #168fff;
+  --blue-light: #35b5ff;
+  --cyan: #18c8ff;
+
+  --text: #edf7ff;
+  --muted: #8ba8c5;
+
+  --border: #153b60;
+  --red: #ff4b5e;
+  --green: #39ed91;
+
+  --shadow: 0 12px 32px rgba(0, 0, 0, .28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 12px 16px;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  color: var(--text);
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+
+  background:
+    radial-gradient(
+      ellipse at 50% -12%,
+      rgba(22, 143, 255, .19),
+      transparent 48%
+    ),
+    linear-gradient(
+      155deg,
+      #030b18,
+      #06152a 55%,
+      #020914
+    );
+}
+
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shell {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  padding-bottom: 38px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   HEADER DAN JUDUL
+========================================= */
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 17px 0 14px;
+}
+
+.hero-gif {
+  flex: 0 0 88px;
+  width: 88px;
+  height: 88px;
+}
+
+.hero-gif img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 3px 5px rgba(0, 0, 0, .65))
+    drop-shadow(0 0 14px rgba(22, 143, 255, .4));
+}
+
+.hero-title {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  justify-content: center;
+}
+
+.hero h1 {
+  color: #f4f9ff;
+  font-size: clamp(20px, 3.5vw, 27px);
+  line-height: 1.3;
+  font-weight: 900;
+  letter-spacing: .4px;
+
+  text-shadow:
+    0 2px 5px rgba(0, 0, 0, .7),
+    0 0 18px rgba(22, 143, 255, .25);
+}
+
+/* GARIS PEMISAH */
+
+.title-divider {
+  width: 100%;
+  height: 1px;
+  margin: 0 auto 16px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(22, 143, 255, .65),
+    rgba(24, 200, 255, .9),
+    rgba(22, 143, 255, .65),
+    transparent
+  );
+}
+
+
+/* =========================================
+   PANEL PILIH FITUR - MENYATU
+========================================= */
+
+.feature-panel {
+  position: relative;
+  width: 100%;
+  padding: 0 14px 14px;
+
+  background: linear-gradient(
+    145deg,
+    #0d2945,
+    #081a30
+  );
+
+  border: 1px solid #24527a;
+  border-radius: 11px;
+
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, .25),
+    inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+
+/* HEADER PILIH FITUR */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin: 0 -14px 13px;
+  padding: 15px 14px 12px;
+
+  background: linear-gradient(
+    135deg,
+    #087fc7,
+    #1169df
+  );
+
+  border: none;
+  border-bottom: 1px solid rgba(100, 195, 255, .4);
+  border-radius: 10px 10px 0 0;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+/* JUDUL */
+
+.section-heading h2 {
+  margin: 0;
+
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: .4px;
+
+  text-shadow: 0 2px 5px rgba(0, 25, 70, .6);
+}
+
+/* KETERANGAN */
+
+.section-heading p {
+  display: inline-block;
+  margin: 5px 0 0;
+  padding: 0;
+
+  color: #d9efff;
+  font-size: 10px;
+  font-weight: 700;
+
+  background: transparent;
+  border: none;
+}
+
+/* LABEL PILIHAN */
+
+.menu-count {
+  flex-shrink: 0;
+  padding: 8px 11px;
+
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .5px;
+
+  background: rgba(0, 48, 110, .35);
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 6px;
+
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.menu-count:hover {
+  background: rgba(0, 35, 90, .55);
+}
+
+/* AREA CARD */
+
+.feature-panel .menu-list {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* =========================================
+   KARTU MENU FITUR - PREMIUM DESIGN
+========================================= */
+
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.menu-btn {
+  position: relative;
+  min-width: 0;
+  min-height: 84px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px;
+
+  overflow: hidden;
+  color: var(--text);
+  text-align: left;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(53, 181, 255, .13),
+      transparent 55%
+    ),
+    linear-gradient(145deg, #102d4d, #081b31);
+
+  border: 1px solid rgba(53, 181, 255, .28);
+  border-radius: 10px;
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, .2),
+    inset 0 1px 0 rgba(255, 255, 255, .05);
+
+  transition: all .22s ease;
+}
+
+/* GARIS AKSEN KIRI */
+
+.menu-btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  bottom: 13px;
+  width: 3px;
+
+  background: linear-gradient(
+    180deg,
+    #35b5ff,
+    #087bff
+  );
+
+  border-radius: 0 5px 5px 0;
+  box-shadow: 0 0 9px rgba(53, 181, 255, .5);
+}
+
+/* EFEK CAHAYA */
+
+.menu-btn::after {
+  content: "";
+  position: absolute;
+  top: -35px;
+  right: -35px;
+  width: 85px;
+  height: 85px;
+
+  background: radial-gradient(
+    circle,
+    rgba(53, 181, 255, .14),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+.menu-btn:hover {
+  transform: translateY(-2px);
+  border-color: #35b5ff;
+
+  background: linear-gradient(
+    145deg,
+    #153c63,
+    #0b2746
+  );
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, .28),
+    0 0 12px rgba(22, 143, 255, .15);
+}
+
+/* IKON */
+
+.menu-icon {
+  position: relative;
+  z-index: 1;
+
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+
+  display: grid;
+  place-items: center;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #38b6ff,
+    #087bff
+  );
+
+  border: 1px solid #65c9ff;
+  border-radius: 9px;
+
+  box-shadow:
+    0 4px 12px rgba(0, 110, 255, .3),
+    inset 0 1px 3px rgba(255, 255, 255, .2);
+
+  transition: all .22s ease;
+}
+
+.menu-icon svg {
+  width: 19px;
+  height: 19px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  filter: drop-shadow(0 2px 2px rgba(0, 25, 65, .7));
+}
+
+/* TEKS MENU */
+
+.menu-text {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.menu-text strong {
+  display: block;
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 900;
+  letter-spacing: .2px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+}
+
+.menu-text small {
+  display: block;
+  margin-top: 5px;
+
+  color: #a9c9e8;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.menu-btn:hover .menu-text small {
+  color: #d5edff;
+}
+
+/* CARD AKTIF */
+
+.menu-btn.active {
+  background: linear-gradient(
+    145deg,
+    #103d3a,
+    #092b32
+  );
+
+  border-color: rgba(57, 237, 145, .6);
+
+  box-shadow:
+    inset 3px 0 0 #39ed91,
+    0 5px 16px rgba(0, 0, 0, .25),
+    0 0 12px rgba(57, 237, 145, .1);
+}
+
+/* IKON HIJAU SAAT DIPILIH */
+
+.menu-btn.active .menu-icon,
+.menu-btn[aria-current="true"] .menu-icon {
+  color: #ffffff !important;
+
+  background: linear-gradient(
+    145deg,
+    #35ed9b,
+    #00a85a
+  ) !important;
+
+  border-color: #72ffc0 !important;
+
+  box-shadow:
+    0 0 15px rgba(0, 230, 130, .4),
+    inset 0 1px 3px rgba(255, 255, 255, .25);
+}
+
+/* TEKS CARD AKTIF */
+
+.menu-btn.active .menu-text strong,
+.menu-btn[aria-current="true"] .menu-text strong {
+  color: #ffffff;
+}
+
+.menu-btn.active .menu-text small,
+.menu-btn[aria-current="true"] .menu-text small {
+  color: #b9ffdc;
+}
+
+
+/* =========================================
+   AREA EDITOR
+========================================= */
+
+.editor {
+  margin-top: 15px;
+  padding: 21px;
+
+  background: linear-gradient(
+    145deg,
+    #0a203b,
+    #06172c 75%,
+    #041329
+  );
+
+  border: 1px solid #19466f;
+  border-radius: 12px;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, .23),
+    inset 0 1px 0 rgba(255, 255, 255, .025);
+}
+
+
+.editor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin: -21px -21px 18px;
+  padding: 15px 21px;
+
+  background: linear-gradient(
+    135deg,
+    #087fc7,
+    #1169df
+  );
+
+  border: none;
+  border-bottom: 1px solid rgba(100, 195, 255, .4);
+  border-radius: 11px 11px 0 0;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+.editor-heading h3 {
+  color: #ffffff;
+  text-shadow: 0 2px 5px rgba(0, 25, 70, .6);
+}
+
+
+.editor-heading small {
+  display: block;
+  margin-bottom: 6px;
+
+  color: #35b5ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.editor-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #f1f8ff;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+/* DOT STATUS */
+
+.editor-heading h3::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+
+  border-radius: 50%;
+  background: #00ff38;
+
+  border: 1px solid #aaffb9;
+
+  box-shadow:
+    0 0 5px #00ff38,
+    0 0 12px #00ff38,
+    0 0 22px rgba(0, 255, 56, .9);
+
+  animation: dotHijau 1s ease-in-out infinite;
+}
+
+@keyframes dotHijau {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 5px var(--green), 0 0 12px rgba(57, 237, 145, .6);
+  }
+
+  50% {
+    opacity: .35;
+    box-shadow: 0 0 2px var(--green);
+  }
+}
+
+/* LABEL */
+
+.editor-label {
+  display: block;
+  margin-bottom: 9px;
+
+  color: #a9c3dc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   INPUT DAN TEXTAREA
+========================================= */
+
+textarea,
+select {
+  width: 100%;
+  color: #edf7ff;
+
+  background: #041629;
+
+  border: 1px solid #1b466d;
+  border-radius: 9px;
+  outline: none;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+textarea {
+  min-height: 155px;
+  resize: vertical;
+  padding: 15px;
+
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+textarea:focus,
+select:focus {
+  border-color: #28aaff;
+
+  box-shadow:
+    0 0 0 3px rgba(22, 143, 255, .1),
+    0 0 15px rgba(22, 143, 255, .08);
+}
+
+textarea::placeholder {
+  color: #718ba5;
+}
+
+select {
+  height: 43px;
+  padding: 0 12px;
+
+  font-size: 12px;
+  cursor: pointer;
+}
+
+select option {
+  color: #edf7ff;
+  background: #081a31;
+}
+
+/* =========================================
+   AREA WORKER
+========================================= */
+
+.worker-area {
+  margin-bottom: 17px;
+  padding: 13px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(22, 143, 255, .1),
+    rgba(8, 35, 64, .35)
+  );
+
+  border: 1px solid #19466f;
+  border-radius: 8px;
+}
+
+.worker-area .editor-label {
+  color: #83caff;
+}
+
+/* =========================================
+   TOMBOL COPY DAN RESET
+========================================= */
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.action-btn {
+  position: relative;
+  min-height: 43px;
+  overflow: hidden;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+
+  cursor: pointer;
+
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    background .22s ease;
+}
+
+/* COPY BIRU */
+
+#copyBtn,
+#copyBtn.berhasil {
+  color: #ffffff !important;
+
+  background: linear-gradient(
+    135deg,
+    #08b8f5,
+    #1169df
+  ) !important;
+
+  border-color: #258fc8;
+
+  box-shadow: 0 5px 18px rgba(0, 143, 255, .23);
+}
+
+#copyBtn:hover {
+  background: linear-gradient(
+    135deg,
+    #15c3fa,
+    #1b76ec
+  ) !important;
+
+  box-shadow: 0 8px 23px rgba(0, 143, 255, .34);
+}
+
+/* RESET MERAH */
+
+#clearBtn {
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #ff4b5e,
+    #c91832
+  );
+
+  border-color: rgba(255, 130, 145, .4);
+
+  box-shadow: 0 5px 18px rgba(255, 40, 60, .23);
+}
+
+#clearBtn:hover {
+  background: linear-gradient(
+    135deg,
+    #ff626f,
+    #e3223d
+  );
+
+  box-shadow: 0 8px 23px rgba(255, 40, 60, .36);
+}
+
+/* EFEK HOVER DAN KLIK */
+
+#copyBtn:hover,
+#clearBtn:hover {
+  transform: translateY(-2px);
+}
+
+#copyBtn:active,
+#clearBtn:active {
+  transform: scale(.97);
+}
+
+/* KILAU TOMBOL */
+
+#copyBtn::before,
+#clearBtn::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -80%;
+
+  width: 45%;
+  height: 200%;
+
+  background: rgba(255, 255, 255, .18);
+  transform: rotate(25deg);
+
+  transition: left .55s ease;
+  pointer-events: none;
+}
+
+#copyBtn:hover::before,
+#clearBtn:hover::before {
+  left: 140%;
+}
+
+/* ANIMASI RESET */
+
+#clearBtn.menghapus {
+  animation: efekReset .4s ease;
+}
+
+@keyframes efekReset {
+  0% { transform: scale(1); }
+  40% { transform: scale(.92); }
+  100% { transform: scale(1); }
+}
+
+/* GARIS KILAU BERJALAN */
+
+#copyBtn::after,
+#clearBtn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+
+  width: 18%;
+  height: 100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, .04),
+    rgba(255, 255, 255, .35),
+    rgba(255, 255, 255, .04),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+  animation: garisTombol 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+#clearBtn::after {
+  animation-delay: 2.5s;
+}
+
+@keyframes garisTombol {
+  0% { left: -120%; }
+  65%, 100% { left: 150%; }
+}
+
+/* =========================================
+   CATATAN
+========================================= */
+
+.notes-area {
+  margin-top: 20px;
+  padding-top: 17px;
+
+  border-top: 1px solid var(--border);
+}
+
+.notes-area textarea {
+  min-height: 76px;
+}
+
+.save-info {
+  margin-top: 9px;
+
+  color: #7894af;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   TOAST / NOTIFIKASI
+========================================= */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 25px;
+  z-index: 20;
+
+  padding: 12px 18px;
+
+  color: #edf7ff;
+  background: #081f3c;
+
+  border: 1px solid #185184;
+  border-radius: 8px;
+
+  font-size: 12px;
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transform: translate(-50%, 20px);
+
+  transition:
+    opacity .25s ease,
+    transform .25s ease;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .3);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  padding-top: 21px;
+
+  color: #718ba5;
+  text-align: center;
+
+  font-size: 8px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+}
+
+footer span {
+  color: var(--cyan);
+}
+
+/* =========================================
+   SCROLLBAR TEXTAREA
+========================================= */
+
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: #0c4d80 #020914;
+}
+
+textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+textarea::-webkit-scrollbar-track {
+  background: #020914;
+  border-radius: 5px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background: #0c4d80;
+  border-radius: 5px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+  background: #0d6eae;
+}
+
+/* =========================================
+   RESPONSIVE TABLET DAN HP
+========================================= */
+
+@media (max-width: 650px) {
+  body {
+    padding: 12px 14px;
+  }
+
+  .feature-panel {
+    padding: 12px;
+  }
+
+  .hero {
+    gap: 9px;
+    padding: 10px 2px 12px;
+  }
+
+  .hero-gif {
+    width: 88px;
+    height: 88px;
+    flex: 0 0 88px;
+  }
+
+ .hero-title {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.hero h1 {
+  color: #f4f9ff;
+  font-size: clamp(17px, 3.5vw, 24px);
+  line-height: 1.4;
+  font-weight: 900;
+  letter-spacing: .5px;
+
+  text-shadow:
+    0 2px 5px rgba(0, 0, 0, .7),
+    0 0 18px rgba(22, 143, 255, .3);
+}
+
+  .menu-list {
+    gap: 9px;
+  }
+
+  .menu-btn {
+    min-height: 76px;
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .menu-icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .menu-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .editor {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .menu-list {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-btn {
+    min-height: 65px;
+  }
+
+  .hero-gif {
+    width: 78px;
+    height: 78px;
+    flex-basis: 78px;
+  }
+
+  .section-heading {
+    padding-bottom: 12px;
+  }
+}
+
+/* =========================================
+   REDUKSI ANIMASI
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+
+
+</head>
+
+<body>
+  <main class="shell">
+<!-- BAGIAN GIF DAN JUDUL -->
+<div class="hero">
+  <div class="hero-gif">
+    <img
+      src="https://www.image2url.com/r2/default/gifs/1796676810287-a2189e09-d311-4091-a08f-ff855df3733c.gif"
+      alt="Animasi Vanson"
+    >
+  </div>
+
+<div class="hero-title">
+  <h1>KENDALA WITHDRAW VANSON</h1>
+</div>
+</div>
+
+<!-- GARIS PEMISAH -->
+<div class="title-divider"></div>
+
+    <section>
+<section class="feature-panel">
+
+  <div class="section-heading">
+    <div>
+      <h2>Pilih Fitur</h2>
+      <p>Silakan pilih fitur yang ingin digunakan.</p>
+    </div>
+
+    <a href="#menu-fitur" class="menu-count">Pilihan ↓</a>
+  </div>
+
+  <div class="menu-list" id="menu-fitur">
+
+    <button class="menu-btn active" data-menu="pending">
+      <span class="menu-icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+      </span>
+
+      <span class="menu-text">
+        <strong>INFO GRUP WD PENDING</strong>
+        <small>Informasi WD pending</small>
+      </span>
+    </button>
+
+    <button class="menu-btn" data-menu="bantu">
+      <span class="menu-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"/>
+          <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"/>
+        </svg>
+      </span>
+
+      <span class="menu-text">
+        <strong>INFO GRUP BANTU WDKAN</strong>
+        <small>Permintaan bantuan WD</small>
+      </span>
+    </button>
+
+    <button class="menu-btn" data-menu="lapor-pending">
+      <span class="menu-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M8 4H5a2 2 0 0 0-2 2v14h18V6a2 2 0 0 0-2-2h-3"/>
+          <rect x="8" y="2" width="8" height="4" rx="1"/>
+          <path d="M8 11h8M8 15h8"/>
+        </svg>
+      </span>
+
+      <span class="menu-text">
+        <strong>LAPOR GRUP VANSON WD PENDING</strong>
+        <small>Laporan WD masih pending</small>
+      </span>
+    </button>
+
+    <button class="menu-btn" data-menu="saldo">
+      <span class="menu-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="2"/>
+          <path d="M2 10h20M7 15h3"/>
+        </svg>
+      </span>
+
+      <span class="menu-text">
+        <strong>LAPOR GRUP VANSON SUKSES TAPI SALDO BELUM MASUK</strong>
+        <small>Laporan saldo belum diterima member</small>
+      </span>
+    </button>
+
+  </div>
+</section>
+
+    <section class="editor">
+
+      <div class="editor-heading">
+        <div>
+          
+          <h3 id="editorTitle">Info Grup WD Pending</h3>
+        </div>
+      </div>
+
+      <div id="workerArea" class="worker-area" hidden>
+        <label class="editor-label" for="workerSelect">
+          Worker
+        </label>
+        <select id="workerSelect">
+          <option value="@mnnibra">@mnnibra</option>
+          <option value="@MNrajja">@MNrajja</option>
+		  <option value="@MNrajja">@mntiopraa</option>
+		  <option value="@MNrajja">@mnajiee</option>
+		  <option value="@MNrajja">@MNaagungg</option>
+        </select>
+      </div>
+
+
+<textarea
+  id="dataInput"
+  placeholder="Masukkan data di sini..."
+></textarea>
+
+<div class="notes-area">
+  <label class="editor-label" for="notesInput">CATATAN TAMBAHAN</label>
+  <textarea
+    id="notesInput"
+    placeholder="Tambahkan catatan jika diperlukan..."
+  ></textarea>
+</div>
+
+<div class="button-row">
+  <button class="action-btn copy-btn" id="copyBtn">
+    SALIN DATA
+  </button>
+  <button class="action-btn clear-btn" id="clearBtn">
+    HAPUS DATA
+  </button>
+</div>
+
+    </section>
+
+<footer>
+  © 2026 <span>BY YOGIK</span> · ALL RIGHTS RESERVED
+</footer>
+
+  </main>
+
+  <div class="toast" id="toast">Data berhasil disalin.</div>
+
+  <script>
+    const menuButtons = document.querySelectorAll(".menu-btn");
+    const editorTitle = document.getElementById("editorTitle");
+    const dataInput = document.getElementById("dataInput");
+    const notesInput = document.getElementById("notesInput");
+    const workerArea = document.getElementById("workerArea");
+    const workerSelect = document.getElementById("workerSelect");
+    const copyBtn = document.getElementById("copyBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const toast = document.getElementById("toast");
+
+    let currentMenu = "pending";
+    let toastTimer;
+
+    const menuData = {
+      pending: {
+        title: "Info Grup WD Pending",
+        data: "",
+        notes: "Untuk wd ini masih pending ya abang dan kakak"
+      },
+
+      bantu: {
+        title: "Info Grup Bantu WD-kan",
+        data: "",
+        notes: "Tolong Bantu wdkan ya @mnnibra"
+      },
+
+"lapor-pending": {
+  title: "Lapor Grup Vanson WD Pending",
+  data: "",
+  notes: "Mohon bantuannya untuk pengecekan kembali Reff tersebut team dan konfirmasi status final transaksinya team"
+},
+
+      saldo: {
+        title: "Lapor Grup Vanson Sukses Tapi Saldo Belum Masuk",
+        data: "",
+        notes: "Mohon bantuannya untuk pengecekan transaksi ini team, bukti sudah sukses namun saldonya belum ada masuk ke rekening penerima"
+      }
+    };
+
+    function storageKey(menu, type) {
+      return "vanson_" + menu + "_" + type;
+    }
+
+function loadMenu(menu) {
+  dataInput.value = "";
+  notesInput.value = menuData[menu].notes;
+
+  editorTitle.textContent = menuData[menu].title;
+
+  workerArea.hidden = menu !== "bantu";
+}
+
+function saveCurrentMenu() {
+}
+
+    function switchMenu(menu) {
+      if (!menuData[menu]) return;
+
+      saveCurrentMenu();
+      currentMenu = menu;
+
+      menuButtons.forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.menu === menu
+        );
+      });
+
+      loadMenu(menu);
+    }
+
+    menuButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        switchMenu(button.dataset.menu);
+      });
+    });
+
+    dataInput.addEventListener("input", saveCurrentMenu);
+    notesInput.addEventListener("input", saveCurrentMenu);
+
+    workerSelect.addEventListener("change", () => {
+      if (currentMenu !== "bantu") return;
+
+      const pilihan = workerSelect.value;
+      const polaWorker = /@(?:mnnibra|MNrajja)/gi;
+
+      if (polaWorker.test(notesInput.value)) {
+        notesInput.value = notesInput.value.replace(
+          /@(?:mnnibra|MNrajja)/gi,
+          pilihan
+        );
+      } else {
+        notesInput.value = notesInput.value.trim()
+          ? notesInput.value.trim() + " " + pilihan
+          : "Tolong bantukan wdkan ya " + pilihan;
+      }
+
+      saveCurrentMenu();
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2000);
+    }
+
+    async function copyText(text) {
+      if (!text.trim()) {
+        showToast("Belum ada data untuk disalin.");
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Data berhasil disalin.");
+      } catch (error) {
+        const temporary = document.createElement("textarea");
+
+        temporary.value = text;
+        temporary.style.position = "fixed";
+        temporary.style.opacity = "0";
+
+        document.body.appendChild(temporary);
+        temporary.select();
+
+        try {
+          document.execCommand("copy");
+          showToast("Data berhasil disalin.");
+        } catch (copyError) {
+          showToast("Gagal menyalin data.");
+        }
+
+        temporary.remove();
+      }
+    }
+
+
+function formatDataPending(teks, catatan) {
+  const polaTanggal = /^\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}:\d{2}\s*$/i;
+
+  const baris = teks.split(/\r?\n/);
+  const awalData = [];
+
+  // Cari awal setiap data berdasarkan tanggal
+  baris.forEach((barisData, index) => {
+    if (polaTanggal.test(barisData)) {
+      awalData.push(index);
+    }
+  });
+
+  // Jika tanggal tidak ditemukan, anggap satu data
+  if (awalData.length === 0 && teks.trim()) {
+    awalData.push(0);
+  }
+
+  const daftarHasil = [];
+
+  for (let i = 0; i < awalData.length; i++) {
+    const mulai = awalData[i];
+    const selesai = awalData[i + 1] ?? baris.length;
+
+    const bagian = baris.slice(mulai, selesai).join("\n");
+
+    // Ambil tanggal
+    const tanggalCocok = bagian.match(
+      /\b\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\b/i
+    );
+
+    const tanggal = tanggalCocok ? tanggalCocok[0] : "";
+
+    // Ambil ID
+    let id = "";
+
+    for (const barisData of bagian.split(/\r?\n/)) {
+      const kolom = barisData.trim().split(/\t+/);
+
+      if (
+        kolom.length >= 3 &&
+        /^[a-zA-Z0-9_-]{2,50}$/.test(kolom[0].trim())
+      ) {
+        id = kolom[0].trim();
+        break;
+      }
+    }
+
+    // Ambil nominal
+    let nominal = "";
+
+    for (const barisData of bagian.split(/\r?\n/)) {
+      const cocok = barisData.trim().match(
+        /^\d{1,3}(?:[.,]\d{3})+$/
+      );
+
+      if (cocok) {
+        nominal = cocok[0];
+        break;
+      }
+    }
+
+    // Ambil status
+    const statusCocok = bagian.match(
+      /\b(PENDING|SUCCESS|FAILED|PROCESSING)\b/i
+    );
+
+    const status = statusCocok
+      ? statusCocok[1].toUpperCase()
+      : "";
+
+    // Masukkan hanya data yang berhasil dikenali
+    if (id || nominal || tanggal || status) {
+      daftarHasil.push([
+        "ID : " + id,
+        "Nominal : " + nominal,
+        "Tanggal : " + tanggal,
+        "Status : " + status
+      ].join("\n"));
+    }
+  }
+
+const isiData = daftarHasil.join("\n\n");
+
+// Cari panjang baris data paling panjang
+const barisTerpanjang = isiData
+  .split("\n")
+  .reduce((terpanjang, baris) =>
+    baris.length > terpanjang.length ? baris : terpanjang, ""
+  );
+
+// Buat garis sama panjang dengan teks terpanjang
+const garis = "=".repeat(barisTerpanjang.length);
+
+return [
+  isiData,
+  garis,
+  catatan
+].join("\n\n");
+}
+
+
+function formatDataBantu(teks, catatan, worker) {
+  const polaTanggal = /^\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}:\d{2}\s*$/i;
+
+  const baris = teks.split(/\r?\n/);
+  const awalData = [];
+
+  // Cari awal setiap transaksi
+  baris.forEach((barisData, index) => {
+    if (polaTanggal.test(barisData)) {
+      awalData.push(index);
+    }
+  });
+
+  if (awalData.length === 0 && teks.trim()) {
+    awalData.push(0);
+  }
+
+  const daftarHasil = [];
+
+  for (let i = 0; i < awalData.length; i++) {
+    const mulai = awalData[i];
+    const selesai = awalData[i + 1] ?? baris.length;
+    const bagian = baris.slice(mulai, selesai).join("\n");
+    const barisBagian = bagian.split(/\r?\n/);
+
+    // Ambil tanggal
+    const tanggalCocok = bagian.match(
+      /\b\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\b/i
+    );
+
+    const tanggal = tanggalCocok ? tanggalCocok[0] : "";
+
+    // Ambil ID, nama rekening, dan bank
+    let id = "";
+    let nama = "";
+    let bank = "";
+
+    for (const barisData of barisBagian) {
+      const kolom = barisData.trim().split(/\t+/);
+
+      if (
+        kolom.length >= 3 &&
+        /^[a-zA-Z0-9_-]{2,50}$/.test(kolom[0].trim())
+      ) {
+        id = kolom[0].trim();
+        nama = kolom[1].trim();
+        bank = kolom[2].trim();
+        break;
+      }
+    }
+
+    // Ambil nomor rekening
+    let nomorRekening = "";
+
+    for (const barisData of barisBagian) {
+      const nilai = barisData.trim();
+
+      if (/^\d{6,20}$/.test(nilai)) {
+        nomorRekening = nilai;
+        break;
+      }
+    }
+
+    // Ambil nominal
+    let nominal = "";
+
+    for (const barisData of barisBagian) {
+      const cocok = barisData.trim().match(
+        /^\d{1,3}(?:[.,]\d{3})+$/
+      );
+
+      if (cocok) {
+        nominal = cocok[0];
+        break;
+      }
+    }
+
+    // Ambil status transaksi
+    const statusCocok = bagian.match(
+      /\b(PENDING|SUCCESS|FAILED|PROCESSING)\b/i
+    );
+
+    const status = statusCocok
+      ? statusCocok[1].toUpperCase()
+      : "";
+
+    if (id || nama || bank || nomorRekening || nominal || tanggal) {
+daftarHasil.push([
+  "ID : " + id,
+  "Nama Rekening : " + nama,
+  "Bank : " + bank,
+  "Nomor Rekening : `" + nomorRekening + "`",
+  "Nominal : `" + nominal + "`",
+  "Keterangan : VANSON " + status + " " + tanggal.toUpperCase() + " SUDAH DIMANUALKAN"
+].join("\n"));
+    }
+  }
+
+  const isiData = daftarHasil.join("\n\n");
+  const garis = "=".repeat(56);
+
+  let hasil = isiData;
+
+  if (garis && hasil) {
+    hasil += "\n\n" + garis;
+  }
+
+  if (catatan.trim()) {
+    hasil += (hasil ? "\n\n" : "") + catatan.trim();
+  }
+
+  if (hasil && !hasil.includes(worker)) {
+    hasil += "\n" + worker;
+  }
+
+  return hasil;
+}
+
+
+
+function formatLaporPending(teks, catatan) {
+  const polaTanggal = /^\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}:\d{2}\s*$/i;
+
+  const baris = teks.split(/\r?\n/);
+  const awalData = [];
+
+  // Cari awal setiap transaksi
+  baris.forEach((barisData, index) => {
+    if (polaTanggal.test(barisData)) {
+      awalData.push(index);
+    }
+  });
+
+  if (awalData.length === 0 && teks.trim()) {
+    awalData.push(0);
+  }
+
+  const daftarHasil = [];
+
+  for (let i = 0; i < awalData.length; i++) {
+    const mulai = awalData[i];
+    const selesai = awalData[i + 1] ?? baris.length;
+    const bagian = baris.slice(mulai, selesai).join("\n");
+
+    // Ambil Ref.No
+    const refCocok = bagian.match(
+      /\b(MINI-[A-Za-z0-9._-]+)\b/
+    );
+
+    const ref = refCocok ? refCocok[1] : "";
+
+    // Ambil tanggal
+    const tanggalCocok = bagian.match(
+      /\b\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\b/i
+    );
+
+    const tanggal = tanggalCocok ? tanggalCocok[0] : "";
+
+    // Ambil nominal
+    let nominal = "";
+
+    for (const barisData of bagian.split(/\r?\n/)) {
+      const cocok = barisData.trim().match(
+        /^\d{1,3}(?:[.,]\d{3})+$/
+      );
+
+      if (cocok) {
+        nominal = cocok[0];
+        break;
+      }
+    }
+
+    // Ambil status
+    const statusCocok = bagian.match(
+      /\b(PENDING|SUCCESS|FAILED|PROCESSING)\b/i
+    );
+
+    const status = statusCocok
+      ? statusCocok[1].toUpperCase()
+      : "";
+
+    // Susun hasil
+    if (ref || nominal || tanggal || status) {
+      daftarHasil.push([
+        "Ref.No : " + ref,
+        "Nominal : " + nominal,
+        "Tanggal : " + tanggal,
+        "Status : " + status
+      ].join("\n"));
+    }
+  }
+
+  const isiData = daftarHasil.join("\n\n");
+  const refTerpanjang = daftarHasil.reduce((panjang, item) => {
+  const barisRef = item.split("\n")[0];
+  return Math.max(panjang, barisRef.length);
+}, 0);
+
+const garis = "=".repeat(refTerpanjang);
+
+  let hasil = isiData;
+
+  if (hasil) {
+    hasil += "\n\n" + garis;
+  }
+
+  if (catatan.trim()) {
+    hasil += (hasil ? "\n\n" : "") + catatan.trim();
+  }
+
+  return hasil;
+}
+
+
+function formatLaporSaldo(teks, catatan) {
+  const polaTanggal = /^\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}:\d{2}\s*$/i;
+
+  const baris = teks.split(/\r?\n/);
+  const awalData = [];
+
+  baris.forEach((barisData, index) => {
+    if (polaTanggal.test(barisData)) {
+      awalData.push(index);
+    }
+  });
+
+  if (awalData.length === 0 && teks.trim()) {
+    awalData.push(0);
+  }
+
+  const daftarHasil = [];
+
+  for (let i = 0; i < awalData.length; i++) {
+    const mulai = awalData[i];
+    const selesai = awalData[i + 1] ?? baris.length;
+    const bagian = baris.slice(mulai, selesai).join("\n");
+
+    const barisData = bagian.split(/\r?\n/);
+
+    const refCocok = bagian.match(/\b(MINI-[A-Za-z0-9._-]+)\b/);
+    const ref = refCocok ? refCocok[1] : "";
+
+
+
+const akun = barisData.find(b => {
+  const kolom = b.split("\t").map(item => item.trim());
+
+  return kolom.length >= 3 &&
+    /^[a-zA-Z0-9_-]+$/.test(kolom[0]) &&
+    !kolom[0].startsWith("MINI-") &&
+    !/^\d+$/.test(kolom[0]) &&
+    !/^01[a-f0-9-]{20,}$/i.test(kolom[0]);
+});
+
+let id = "";
+let nama = "";
+let bank = "";
+
+if (akun) {
+  const kolom = akun.split("\t").map(item => item.trim());
+
+  id = kolom[0] || "";
+  nama = kolom[1] || "";
+  bank = kolom[2] || "";
+}
+
+
+
+    const nomorCocok = bagian.match(/\b\d{8,20}\b/);
+    const nomorRekening = nomorCocok ? nomorCocok[0] : "";
+
+    let nominal = "";
+
+for (const b of barisData) {
+  const cocok = b.trim().match(/^\d{1,3}(?:[.,]\d{3})+$/);
+  if (cocok) {
+    nominal = cocok[0];
+    break;
+  }
+}
+
+// Ambil tanggal
+const tanggalCocok = bagian.match(
+  /\b\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\b/i
+);
+
+const tanggal = tanggalCocok ? tanggalCocok[0] : "";
+
+if (ref || id || nomorRekening) {
+  daftarHasil.push([
+    "Ref.No : " + ref,
+    "ID : " + id,
+    "Nama Rekening : " + nama,
+    "Bank : " + bank,
+    "Nomor Rekening : " + nomorRekening,
+    "Nominal : " + nominal,
+    "Tanggal : " + tanggal,
+    "Status : Sukses tetapi tidak ada masuk ke recipient"
+  ].join("\n"));
+}
+  }
+
+  const isiData = daftarHasil.join("\n\n");
+
+  const refTerpanjang = daftarHasil.reduce((panjang, item) => {
+    const barisRef = item.split("\n")[0];
+    return Math.max(panjang, barisRef.length);
+  }, 0);
+
+  const panjangMaksimal = daftarHasil.reduce((panjang, item) => {
+  const barisTerpanjang = item.split("\n").reduce(
+    (maks, baris) => Math.max(maks, baris.length),
+    0
+  );
+
+  return Math.max(panjang, barisTerpanjang);
+}, 0);
+
+const garis = "=".repeat(panjangMaksimal);
+
+  let hasil = isiData;
+
+  if (hasil) {
+    hasil += "\n\n" + garis;
+  }
+
+  if (catatan.trim()) {
+    hasil += (hasil ? "\n\n" : "") + catatan.trim();
+  }
+
+  return hasil;
+}
+
+
+
+copyBtn.addEventListener("click", () => {
+
+  saveCurrentMenu();
+
+  let hasil = dataInput.value.trim();
+  const catatan = notesInput.value.trim();
+
+  if (currentMenu === "pending") {
+    hasil = formatDataPending(hasil, catatan);
+
+  } else if (currentMenu === "bantu") {
+    hasil = formatDataBantu(
+      hasil,
+      catatan,
+      workerSelect.value
+    );
+
+  } else if (currentMenu === "lapor-pending") {
+    hasil = formatLaporPending(hasil, catatan);
+
+  } else if (currentMenu === "saldo") {
+    hasil = formatLaporSaldo(hasil, catatan);
+
+  } else if (catatan) {
+    hasil = hasil
+      ? hasil + "\n\n" + catatan
+      : catatan;
+  }
+
+  // Jalankan animasi dan salin data
+  copyBtn.classList.remove("berhasil");
+  void copyBtn.offsetWidth;
+  copyBtn.classList.add("berhasil");
+
+  setTimeout(() => {
+    copyBtn.classList.remove("berhasil");
+  }, 700);
+
+  copyText(hasil);
+});
+
+clearBtn.addEventListener("click", () => {
+
+  clearBtn.classList.remove("menghapus");
+  void clearBtn.offsetWidth;
+  clearBtn.classList.add("menghapus");
+
+  dataInput.value = "";
+  showToast("Data berhasil dihapus.");
+});
+
+loadMenu(currentMenu);
+
+  </script>
+</body>
+</html>
