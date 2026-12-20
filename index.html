@@ -12,23 +12,23 @@
 <style>
 /* =========================================
    KENDALA WD VANSON
-   DEEP NAVY PREMIUM THEME
+   MIDNIGHT NAVY - ROYAL BLUE PREMIUM
 ========================================= */
 
 :root {
   --bg: #030b18;
   --bg-soft: #06152a;
-  --panel: #081a31;
-  --panel-light: #0b2340;
+  --panel: #0a1e35;
+  --panel-light: #102b49;
 
-  --blue: #168fff;
+  --blue: #0878d1;
   --blue-light: #35b5ff;
   --cyan: #18c8ff;
 
   --text: #edf7ff;
   --muted: #8ba8c5;
 
-  --border: #153b60;
+  --border: #1b456c;
   --red: #ff4b5e;
   --green: #39ed91;
 
@@ -60,7 +60,7 @@ body {
   background:
     radial-gradient(
       ellipse at 50% -12%,
-      rgba(22, 143, 255, .19),
+      rgba(22, 143, 255, .16),
       transparent 48%
     ),
     linear-gradient(
@@ -89,7 +89,7 @@ button {
 }
 
 /* =========================================
-   HEADER DAN JUDUL
+   HEADER JUDUL VANSON / ELITE
 ========================================= */
 
 .hero {
@@ -97,6 +97,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 13px;
+
   width: 100%;
   margin: 0 auto;
   padding: 17px 0 14px;
@@ -116,15 +117,15 @@ button {
 
   filter:
     drop-shadow(0 3px 5px rgba(0, 0, 0, .65))
-    drop-shadow(0 0 14px rgba(22, 143, 255, .4));
+    drop-shadow(0 0 14px rgba(22, 143, 255, .35));
 }
 
 .hero-title {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  text-align: left;
   justify-content: center;
+  text-align: left;
 }
 
 .hero h1 {
@@ -134,12 +135,8 @@ button {
   font-weight: 900;
   letter-spacing: .4px;
 
-  text-shadow:
-    0 2px 5px rgba(0, 0, 0, .7),
-    0 0 18px rgba(22, 143, 255, .25);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .65);
 }
-
-/* GARIS PEMISAH */
 
 .title-divider {
   width: 100%;
@@ -149,16 +146,15 @@ button {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(22, 143, 255, .65),
-    rgba(24, 200, 255, .9),
-    rgba(22, 143, 255, .65),
+    rgba(22, 143, 255, .5),
+    rgba(24, 200, 255, .8),
+    rgba(22, 143, 255, .5),
     transparent
   );
 }
 
-
 /* =========================================
-   PANEL PILIH FITUR - MENYATU
+   PANEL PILIH FITUR
 ========================================= */
 
 .feature-panel {
@@ -177,35 +173,45 @@ button {
 
   box-shadow:
     0 8px 22px rgba(0, 0, 0, .25),
-    inset 0 1px 0 rgba(255, 255, 255, .04);
+    inset 0 1px 0 rgba(255, 255, 255, .035);
 }
 
 /* HEADER PILIH FITUR */
 
 .section-heading {
+  position: relative;
+  overflow: hidden;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 
+  min-height: 65px;
   margin: 0 -14px 13px;
-  padding: 15px 14px 12px;
+  padding: 10px 14px;
 
-  background: linear-gradient(
-    135deg,
-    #087fc7,
-    #1169df
-  );
+  background:
+    linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(65, 170, 255, .12) 50%,
+      transparent 70%
+    ),
+    linear-gradient(
+      120deg,
+      #0b3157,
+      #07569a,
+      #0b3157
+    );
 
   border: none;
-  border-bottom: 1px solid rgba(100, 195, 255, .4);
+  border-bottom: 1px solid rgba(80, 175, 255, .4);
   border-radius: 10px 10px 0 0;
 
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .12);
 }
-
-/* JUDUL */
 
 .section-heading h2 {
   margin: 0;
@@ -215,46 +221,20 @@ button {
   font-weight: 900;
   letter-spacing: .4px;
 
-  text-shadow: 0 2px 5px rgba(0, 25, 70, .6);
+  text-shadow: 0 2px 5px rgba(0, 25, 70, .5);
 }
-
-/* KETERANGAN */
 
 .section-heading p {
   display: inline-block;
   margin: 5px 0 0;
   padding: 0;
 
-  color: #d9efff;
+  color: #c9e5ff;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
 
   background: transparent;
   border: none;
-}
-
-/* LABEL PILIHAN */
-
-.menu-count {
-  flex-shrink: 0;
-  padding: 8px 11px;
-
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: .5px;
-
-  background: rgba(0, 48, 110, .35);
-  border: 1px solid rgba(255, 255, 255, .4);
-  border-radius: 6px;
-
-  cursor: pointer;
-  transition: .2s ease;
-}
-
-.menu-count:hover {
-  background: rgba(0, 35, 90, .55);
 }
 
 /* AREA CARD */
@@ -268,7 +248,7 @@ button {
 }
 
 /* =========================================
-   KARTU MENU FITUR - PREMIUM DESIGN
+   KARTU MENU FITUR
 ========================================= */
 
 .menu-list {
@@ -287,31 +267,32 @@ button {
   gap: 12px;
 
   padding: 13px;
-
   overflow: hidden;
+
   color: var(--text);
   text-align: left;
 
   background:
     radial-gradient(
       circle at top right,
-      rgba(53, 181, 255, .13),
+      rgba(53, 181, 255, .11),
       transparent 55%
     ),
     linear-gradient(145deg, #102d4d, #081b31);
 
-  border: 1px solid rgba(53, 181, 255, .28);
+  border: 1px solid rgba(53, 181, 255, .25);
   border-radius: 10px;
+
   cursor: pointer;
 
   box-shadow:
     0 5px 14px rgba(0, 0, 0, .2),
-    inset 0 1px 0 rgba(255, 255, 255, .05);
+    inset 0 1px 0 rgba(255, 255, 255, .04);
 
   transition: all .22s ease;
 }
 
-/* GARIS AKSEN KIRI */
+/* AKSEN KIRI */
 
 .menu-btn::before {
   content: "";
@@ -328,10 +309,10 @@ button {
   );
 
   border-radius: 0 5px 5px 0;
-  box-shadow: 0 0 9px rgba(53, 181, 255, .5);
+  box-shadow: 0 0 8px rgba(53, 181, 255, .4);
 }
 
-/* EFEK CAHAYA */
+/* CAHAYA HALUS */
 
 .menu-btn::after {
   content: "";
@@ -343,7 +324,7 @@ button {
 
   background: radial-gradient(
     circle,
-    rgba(53, 181, 255, .14),
+    rgba(53, 181, 255, .12),
     transparent 70%
   );
 
@@ -362,10 +343,10 @@ button {
 
   box-shadow:
     0 8px 20px rgba(0, 0, 0, .28),
-    0 0 12px rgba(22, 143, 255, .15);
+    0 0 12px rgba(22, 143, 255, .12);
 }
 
-/* IKON */
+/* IKON MENU */
 
 .menu-icon {
   position: relative;
@@ -390,8 +371,8 @@ button {
   border-radius: 9px;
 
   box-shadow:
-    0 4px 12px rgba(0, 110, 255, .3),
-    inset 0 1px 3px rgba(255, 255, 255, .2);
+    0 4px 12px rgba(0, 110, 255, .25),
+    inset 0 1px 3px rgba(255, 255, 255, .18);
 
   transition: all .22s ease;
 }
@@ -406,7 +387,7 @@ button {
   stroke-linecap: round;
   stroke-linejoin: round;
 
-  filter: drop-shadow(0 2px 2px rgba(0, 25, 65, .7));
+  filter: drop-shadow(0 2px 2px rgba(0, 25, 65, .6));
 }
 
 /* TEKS MENU */
@@ -419,12 +400,12 @@ button {
 
 .menu-text strong {
   display: block;
+
   color: #ffffff;
   font-size: 11px;
   line-height: 1.5;
   font-weight: 900;
   letter-spacing: .2px;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .4);
 }
 
 .menu-text small {
@@ -441,24 +422,21 @@ button {
   color: #d5edff;
 }
 
-/* CARD AKTIF */
+/* MENU AKTIF - PUTIH SILVER */
 
 .menu-btn.active {
   background: linear-gradient(
     145deg,
-    #103d3a,
-    #092b32
+    #f1f5f9,
+    #dce4ed
   );
 
-  border-color: rgba(57, 237, 145, .6);
+  border-color: #ffffff;
 
   box-shadow:
-    inset 3px 0 0 #39ed91,
-    0 5px 16px rgba(0, 0, 0, .25),
-    0 0 12px rgba(57, 237, 145, .1);
+    inset 3px 0 0 #ffffff,
+    0 5px 16px rgba(0, 0, 0, .25);
 }
-
-/* IKON HIJAU SAAT DIPILIH */
 
 .menu-btn.active .menu-icon,
 .menu-btn[aria-current="true"] .menu-icon {
@@ -466,29 +444,119 @@ button {
 
   background: linear-gradient(
     145deg,
-    #35ed9b,
-    #00a85a
+    #168fff,
+    #0863c5
   ) !important;
 
-  border-color: #72ffc0 !important;
+  border-color: #39a9ff !important;
 
-  box-shadow:
-    0 0 15px rgba(0, 230, 130, .4),
-    inset 0 1px 3px rgba(255, 255, 255, .25);
+  box-shadow: 0 0 12px rgba(22, 143, 255, .3);
 }
-
-/* TEKS CARD AKTIF */
 
 .menu-btn.active .menu-text strong,
 .menu-btn[aria-current="true"] .menu-text strong {
-  color: #ffffff;
+  color: #14243a;
 }
 
 .menu-btn.active .menu-text small,
 .menu-btn[aria-current="true"] .menu-text small {
-  color: #b9ffdc;
+  color: #52647a;
 }
 
+/* =========================================
+   TOMBOL KEMBALI KE MENU UTAMA
+========================================= */
+
+.back-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 0 16px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-height: 45px;
+  padding: 5px 15px 5px 6px;
+
+  color: #eaf8ff;
+
+  background: linear-gradient(
+    135deg,
+    #103b64,
+    #071c34
+  );
+
+  border: 1px solid #17639a;
+  border-radius: 9px;
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+
+  cursor: pointer;
+  transition: .22s ease;
+}
+
+.back-icon {
+  width: 33px;
+  height: 33px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  background: linear-gradient(
+    135deg,
+    #16bafa,
+    #1267d9
+  );
+
+  box-shadow: 0 0 10px rgba(0, 174, 255, .25);
+}
+
+.back-icon svg {
+  width: 19px;
+  height: 19px;
+
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.back-arrow {
+  margin-left: 5px;
+  color: #20baff;
+  font-size: 20px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+
+.back-btn:hover {
+  border-color: #27baff;
+  box-shadow: 0 0 15px rgba(0, 157, 255, .2);
+  transform: translateY(-2px);
+}
+
+.back-btn:hover .back-arrow {
+  transform: translateX(3px);
+}
+
+.back-btn:active {
+  transform: scale(.97);
+}
 
 /* =========================================
    AREA EDITOR
@@ -513,8 +581,12 @@ button {
     inset 0 1px 0 rgba(255, 255, 255, .025);
 }
 
+/* HEADER EDITOR */
 
 .editor-heading {
+  position: relative;
+  overflow: hidden;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -523,14 +595,22 @@ button {
   margin: -21px -21px 18px;
   padding: 15px 21px;
 
-  background: linear-gradient(
-    135deg,
-    #087fc7,
-    #1169df
-  );
+  background:
+    linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(65, 170, 255, .12) 50%,
+      transparent 70%
+    ),
+    linear-gradient(
+      120deg,
+      #0b3157,
+      #07569a,
+      #0b3157
+    );
 
   border: none;
-  border-bottom: 1px solid rgba(100, 195, 255, .4);
+  border-bottom: 1px solid rgba(80, 175, 255, .4);
   border-radius: 11px 11px 0 0;
 
   box-shadow:
@@ -538,66 +618,61 @@ button {
 }
 
 .editor-heading h3 {
-  color: #ffffff;
-  text-shadow: 0 2px 5px rgba(0, 25, 70, .6);
-}
+  display: flex;
+  align-items: center;
+  gap: 10px;
 
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 800;
+
+  text-shadow: 0 2px 5px rgba(0, 25, 70, .5);
+}
 
 .editor-heading small {
   display: block;
   margin-bottom: 6px;
 
-  color: #35b5ff;
+  color: #a9dcff;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.8px;
 }
 
-.editor-heading h3 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  color: #f1f8ff;
-  font-size: 16px;
-  line-height: 1.5;
-  font-weight: 800;
-}
-
-/* DOT STATUS */
+/* TITIK STATUS */
 
 .editor-heading h3::before {
   content: "";
-  width: 10px;
-  height: 10px;
-  min-width: 10px;
+
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
 
   border-radius: 50%;
-  background: #00ff38;
-
+  background: #39ed91;
   border: 1px solid #aaffb9;
 
   box-shadow:
-    0 0 5px #00ff38,
-    0 0 12px #00ff38,
-    0 0 22px rgba(0, 255, 56, .9);
+    0 0 5px #39ed91,
+    0 0 12px rgba(57, 237, 145, .65);
 
-  animation: dotHijau 1s ease-in-out infinite;
+  animation: dotHijau 1.5s ease-in-out infinite;
 }
 
 @keyframes dotHijau {
   0%, 100% {
     opacity: 1;
-    box-shadow: 0 0 5px var(--green), 0 0 12px rgba(57, 237, 145, .6);
+    box-shadow: 0 0 5px #39ed91, 0 0 12px rgba(57, 237, 145, .6);
   }
 
   50% {
-    opacity: .35;
-    box-shadow: 0 0 2px var(--green);
+    opacity: .45;
+    box-shadow: 0 0 2px #39ed91;
   }
 }
 
-/* LABEL */
+/* LABEL EDITOR */
 
 .editor-label {
   display: block;
@@ -717,10 +792,12 @@ select option {
     background .22s ease;
 }
 
-/* COPY BIRU */
+/* COPY */
 
 #copyBtn,
-#copyBtn.berhasil {
+#copyBtn.berhasil,
+#eliteCopyBtn,
+#eliteCopyBtn.berhasil {
   color: #ffffff !important;
 
   background: linear-gradient(
@@ -734,19 +811,21 @@ select option {
   box-shadow: 0 5px 18px rgba(0, 143, 255, .23);
 }
 
-#copyBtn:hover {
+#copyBtn:hover,
+#eliteCopyBtn:hover {
   background: linear-gradient(
     135deg,
     #15c3fa,
     #1b76ec
   ) !important;
 
-  box-shadow: 0 8px 23px rgba(0, 143, 255, .34);
+  box-shadow: 0 8px 20px rgba(0, 143, 255, .3);
 }
 
-/* RESET MERAH */
+/* RESET */
 
-#clearBtn {
+#clearBtn,
+#eliteClearBtn {
   color: #ffffff;
 
   background: linear-gradient(
@@ -757,35 +836,42 @@ select option {
 
   border-color: rgba(255, 130, 145, .4);
 
-  box-shadow: 0 5px 18px rgba(255, 40, 60, .23);
+  box-shadow: 0 5px 18px rgba(255, 40, 60, .2);
 }
 
-#clearBtn:hover {
+#clearBtn:hover,
+#eliteClearBtn:hover {
   background: linear-gradient(
     135deg,
     #ff626f,
     #e3223d
   );
 
-  box-shadow: 0 8px 23px rgba(255, 40, 60, .36);
+  box-shadow: 0 8px 20px rgba(255, 40, 60, .3);
 }
 
-/* EFEK HOVER DAN KLIK */
+/* HOVER DAN KLIK */
 
 #copyBtn:hover,
-#clearBtn:hover {
+#clearBtn:hover,
+#eliteCopyBtn:hover,
+#eliteClearBtn:hover {
   transform: translateY(-2px);
 }
 
 #copyBtn:active,
-#clearBtn:active {
+#clearBtn:active,
+#eliteCopyBtn:active,
+#eliteClearBtn:active {
   transform: scale(.97);
 }
 
 /* KILAU TOMBOL */
 
 #copyBtn::before,
-#clearBtn::before {
+#clearBtn::before,
+#eliteCopyBtn::before,
+#eliteClearBtn::before {
   content: "";
   position: absolute;
   top: -50%;
@@ -802,7 +888,9 @@ select option {
 }
 
 #copyBtn:hover::before,
-#clearBtn:hover::before {
+#clearBtn:hover::before,
+#eliteCopyBtn:hover::before,
+#eliteClearBtn:hover::before {
   left: 140%;
 }
 
@@ -818,7 +906,7 @@ select option {
   100% { transform: scale(1); }
 }
 
-/* GARIS KILAU BERJALAN */
+/* GARIS KILAU */
 
 #copyBtn::after,
 #clearBtn::after {
@@ -834,7 +922,7 @@ select option {
     110deg,
     transparent,
     rgba(255, 255, 255, .04),
-    rgba(255, 255, 255, .35),
+    rgba(255, 255, 255, .3),
     rgba(255, 255, 255, .04),
     transparent
   );
@@ -961,16 +1049,517 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 /* =========================================
+   HOME DASHBOARD
+========================================= */
+
+.home-view {
+  position: relative;
+  isolation: isolate;
+  padding-top: 8px;
+}
+
+.home-view::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -35px;
+  left: 50%;
+
+  width: 360px;
+  height: 240px;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse,
+    rgba(15, 126, 255, .16),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+/* HEADER MENU UTAMA */
+
+.home-header {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+
+  min-height: 105px;
+  padding: 12px 16px;
+  margin-bottom: 15px;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 50%,
+      rgba(35, 153, 255, .2),
+      transparent 48%
+    ),
+    linear-gradient(
+      120deg,
+      #0b3157,
+      #07569a 55%,
+      #071d38
+    );
+
+  border: 1px solid #245b88;
+  border-radius: 12px;
+
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+/* AKSEN HEADER */
+
+.home-header::after {
+  content: "";
+  position: absolute;
+  right: -65px;
+  top: -90px;
+
+  width: 210px;
+  height: 210px;
+
+  border: 1px solid rgba(100, 195, 255, .13);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 18px rgba(53, 181, 255, .025),
+    0 0 0 38px rgba(53, 181, 255, .018);
+
+  pointer-events: none;
+}
+
+/* LOGO */
+
+.home-logo {
+  position: relative;
+  z-index: 1;
+
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #123e68,
+    #071b33
+  );
+
+  border: 1px solid #3988bd;
+  border-radius: 11px;
+
+  box-shadow:
+    0 0 18px rgba(22, 143, 255, .2),
+    inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+
+.home-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  border-radius: inherit;
+
+  filter: drop-shadow(0 0 9px rgba(38, 174, 255, .35));
+}
+
+/* TEKS HEADER */
+
+.home-heading {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.home-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 7px;
+
+  color: #69caff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.home-status-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+
+  background: #39ed91;
+  border-radius: 50%;
+
+  box-shadow: 0 0 9px rgba(57, 237, 145, .8);
+}
+
+.home-heading h1 {
+  color: #ffffff;
+  font-size: clamp(19px, 4vw, 26px);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: .3px;
+
+  text-shadow: 0 2px 9px rgba(0, 0, 0, .5);
+}
+
+.home-heading h2 {
+  margin-top: 3px;
+
+  color: #38baff;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 3px;
+
+  text-shadow: 0 0 15px rgba(22, 143, 255, .25);
+}
+
+.home-heading p {
+  margin-top: 8px;
+
+  color: #a5bfd9;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .7px;
+}
+
+/* GARIS HOME */
+
+.home-view > .title-divider {
+  margin-bottom: 17px;
+}
+
+/* PANEL MENU UTAMA */
+
+.home-panel {
+  padding: 0 14px 15px;
+
+  background: linear-gradient(
+    145deg,
+    #0c2540,
+    #07172b
+  );
+
+  border-color: #244968;
+}
+
+/* HEADER PANEL HOME */
+
+.home-panel .section-heading {
+  background:
+    linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(65, 170, 255, .12) 50%,
+      transparent 70%
+    ),
+    linear-gradient(
+      120deg,
+      #0b3157,
+      #07569a,
+      #0b3157
+    );
+
+  border-bottom-color: rgba(80, 175, 255, .4);
+}
+
+.home-panel .section-heading h2 {
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+/* LABEL JUMLAH SISTEM */
+
+.home-menu-label {
+  flex-shrink: 0;
+  padding: 7px 10px;
+
+  color: #d8efff;
+  background: rgba(16, 70, 115, .5);
+
+  border: 1px solid rgba(115, 190, 255, .35);
+  border-radius: 6px;
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .6px;
+}
+
+/* LIST HOME */
+
+.home-menu-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* KARTU SISTEM */
+
+.home-system-card {
+  min-height: 82px;
+  padding: 11px 13px;
+  gap: 11px;
+
+  border-radius: 10px;
+}
+
+/* IKON SISTEM */
+
+.home-system-card .menu-icon {
+  width: 47px;
+  height: 47px;
+  flex: 0 0 47px;
+
+  border-radius: 10px;
+}
+
+.home-system-card .menu-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.home-system-card .menu-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* TEKS SISTEM */
+
+.home-system-card .menu-text {
+  flex: 1;
+}
+
+.home-system-card .menu-text strong {
+  font-size: 12px;
+  letter-spacing: .35px;
+}
+
+.home-system-card .menu-text small {
+  margin-top: 4px;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* STATUS SISTEM */
+
+.home-card-status {
+  display: inline-block;
+  margin-top: 7px;
+
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   VANSON - ELECTRIC BLUE
+========================================= */
+
+.home-vanson {
+  background:
+    radial-gradient(
+      circle at 95% 10%,
+      rgba(32, 157, 255, .19),
+      transparent 48%
+    ),
+    linear-gradient(
+      135deg,
+      #103858,
+      #091d34
+    );
+
+  border-color: #2476ad;
+}
+
+.home-vanson::before {
+  background: linear-gradient(
+    180deg,
+    #42c5ff,
+    #087bff
+  );
+
+  box-shadow: 0 0 12px rgba(45, 174, 255, .65);
+}
+
+.home-vanson .menu-icon {
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #36c2ff,
+    #0873df
+  );
+
+  border-color: #73d4ff;
+  box-shadow: 0 4px 15px rgba(0, 133, 255, .3);
+}
+
+.home-vanson .home-card-status {
+  color: #62caff;
+}
+
+.home-vanson .home-card-arrow {
+  color: #55c5ff;
+}
+
+.home-vanson:hover {
+  border-color: #4bc5ff;
+
+  background: linear-gradient(
+    135deg,
+    #164b73,
+    #0b2745
+  );
+
+  box-shadow: 0 8px 22px rgba(0, 133, 255, .16);
+}
+
+/* =========================================
+   ELITE - WHITE PLATINUM
+========================================= */
+
+.home-elite {
+  background:
+    radial-gradient(
+      circle at 95% 10%,
+      rgba(255, 255, 255, .13),
+      transparent 48%
+    ),
+    linear-gradient(
+      135deg,
+      #354252,
+      #182333
+    );
+
+  border-color: #aebdce;
+}
+
+.home-elite::before {
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #aebdce
+  );
+
+  box-shadow: 0 0 12px rgba(220, 232, 245, .55);
+}
+
+.home-elite .menu-icon {
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #64788e,
+    #34465c
+  );
+
+  border-color: #aebdce;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, .25);
+}
+
+.home-elite .home-card-status {
+  color: #e2eaf3;
+}
+
+.home-elite .home-card-arrow {
+  color: #ffffff;
+}
+
+.home-elite:hover {
+  border-color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #46576b,
+    #26364a
+  );
+
+  box-shadow: 0 8px 22px rgba(220, 232, 245, .15);
+}
+
+/* PANAH KARTU */
+
+.home-card-arrow {
+  position: relative;
+  z-index: 1;
+
+  margin-left: auto;
+  padding-left: 4px;
+
+  color: #54c3ff;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 400;
+
+  transition: transform .2s ease;
+}
+
+.home-system-card:hover .home-card-arrow {
+  transform: translateX(4px);
+}
+
+/* FOOTER HOME */
+
+.home-footer {
+  margin-top: 8px;
+  padding-top: 23px;
+
+  color: #718ba5;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   NAVIGASI TAMPILAN
+========================================= */
+
+#homeView:not([hidden]) {
+  min-height: calc(100dvh - 24px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.system-view[hidden] {
+  display: none !important;
+}
+
+.system-view:not([hidden]) {
+  display: block;
+}
+
+#homeView .home-footer {
+  margin-top: 8px;
+}
+
+/* =========================================
    RESPONSIVE TABLET DAN HP
 ========================================= */
 
 @media (max-width: 650px) {
   body {
     padding: 12px 14px;
-  }
-
-  .feature-panel {
-    padding: 12px;
   }
 
   .hero {
@@ -984,23 +1573,16 @@ textarea::-webkit-scrollbar-thumb:hover {
     flex: 0 0 88px;
   }
 
- .hero-title {
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-}
+  .hero-title {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+  }
 
-.hero h1 {
-  color: #f4f9ff;
-  font-size: clamp(17px, 3.5vw, 24px);
-  line-height: 1.4;
-  font-weight: 900;
-  letter-spacing: .5px;
-
-  text-shadow:
-    0 2px 5px rgba(0, 0, 0, .7),
-    0 0 18px rgba(22, 143, 255, .3);
-}
+  .hero h1 {
+    font-size: clamp(17px, 3.5vw, 24px);
+    line-height: 1.4;
+  }
 
   .menu-list {
     gap: 9px;
@@ -1026,7 +1608,80 @@ textarea::-webkit-scrollbar-thumb:hover {
   .editor {
     padding: 16px;
   }
+
+  .editor-heading {
+    margin: -16px -16px 16px;
+    padding: 14px 16px;
+  }
 }
+
+/* =========================================
+   RESPONSIVE HOME
+========================================= */
+
+@media (max-width: 480px) {
+  .home-view {
+    padding-top: 3px;
+  }
+
+.home-header {
+  min-height: 96px;
+  gap: 12px;
+  padding: 10px 11px;
+}
+
+  .home-logo {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+  }
+
+  .home-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+
+  .home-heading h1 {
+    font-size: 19px;
+  }
+
+  .home-heading h2 {
+    font-size: 18px;
+  }
+
+  .home-heading p {
+    font-size: 7px;
+    letter-spacing: .3px;
+  }
+
+  .home-system-card {
+    min-height: 78px;
+    padding: 9px;
+    gap: 9px;
+  }
+
+  .home-system-card .menu-icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .home-system-card .menu-text strong {
+    font-size: 10px;
+  }
+
+  .home-system-card .menu-text small {
+    font-size: 8px;
+  }
+
+  .home-card-arrow {
+    font-size: 23px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE LAYAR KECIL
+========================================= */
 
 @media (max-width: 360px) {
   .menu-list {
@@ -1046,6 +1701,34 @@ textarea::-webkit-scrollbar-thumb:hover {
   .section-heading {
     padding-bottom: 12px;
   }
+
+  .home-header {
+    gap: 9px;
+  }
+
+  .home-logo {
+    width: 62px;
+    height: 62px;
+    flex-basis: 62px;
+  }
+
+  .home-heading h1 {
+    font-size: 17px;
+  }
+
+  .home-system-card {
+    min-height: 70px;
+  }
+}
+
+/* =========================================
+   LAYAR PENDEK
+========================================= */
+
+@media (max-height: 650px) {
+  #homeView {
+    justify-content: flex-start;
+  }
 }
 
 /* =========================================
@@ -1062,14 +1745,473 @@ textarea::-webkit-scrollbar-thumb:hover {
     transition-duration: .01ms !important;
   }
 }
+/* =========================================
+   MIDNIGHT EXECUTIVE - LUXURY BLUE
+   HOME DASHBOARD REFINEMENT
+========================================= */
+
+.home-view {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.home-view::before {
+  width: 460px;
+  height: 300px;
+  background: radial-gradient(
+    ellipse,
+    rgba(24, 125, 220, .13),
+    transparent 70%
+  );
+}
+
+/* HEADER UTAMA */
+
+.home-header {
+  min-height: 112px;
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 15px 19px;
+
+  background:
+    linear-gradient(
+      105deg,
+      rgba(28, 91, 145, .22),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #102b46,
+      #091b30 65%,
+      #071426
+    );
+
+  border: 1px solid #315879;
+  border-radius: 13px;
+
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+.home-header::after {
+  right: -75px;
+  top: -110px;
+  width: 245px;
+  height: 245px;
+
+  border-color: rgba(113, 183, 235, .13);
+  box-shadow:
+    0 0 0 22px rgba(113, 183, 235, .025),
+    0 0 0 48px rgba(113, 183, 235, .018);
+}
+
+/* LOGO */
+
+.home-logo {
+  width: 78px;
+  height: 78px;
+  flex-basis: 78px;
+
+  background: linear-gradient(
+    145deg,
+    #183b5c,
+    #0a1b2d
+  );
+
+  border: 1px solid #52799b;
+  border-radius: 12px;
+
+  box-shadow:
+    0 5px 16px rgba(0, 0, 0, .25),
+    inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+.home-logo img {
+  filter: none;
+}
+
+/* JUDUL */
+
+.home-heading h1 {
+  font-size: clamp(20px, 4vw, 26px);
+  letter-spacing: .7px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+}
+
+.home-heading h2 {
+  color: #77caff;
+  font-size: 20px;
+  letter-spacing: 3.5px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+}
+
+.home-heading p {
+  color: #a9bfd3;
+  letter-spacing: .6px;
+}
+
+/* PANEL MENU */
+
+.home-panel {
+  padding: 0 15px 16px;
+
+  background: linear-gradient(
+    155deg,
+    #0c2036,
+    #081729
+  );
+
+  border: 1px solid #294a68;
+  border-radius: 12px;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+
+/* HEADER PILIH MENU */
+
+.home-panel .section-heading {
+  min-height: 61px;
+  margin-bottom: 15px;
+  padding: 10px 15px;
+
+  background: linear-gradient(
+    110deg,
+    #17436a,
+    #10558a 50%,
+    #123552
+  );
+
+  border-bottom: 1px solid #477da6;
+  border-radius: 11px 11px 0 0;
+}
+
+.home-panel .section-heading h2 {
+  font-size: 15px;
+  letter-spacing: .8px;
+}
+
+.home-panel .section-heading p {
+  color: #c2d9ed;
+}
+
+/* KARTU MENU */
+
+.home-menu-list {
+  gap: 13px;
+}
+
+.home-system-card {
+  min-height: 91px;
+  padding: 13px 15px;
+  gap: 14px;
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, .2),
+    inset 0 1px 0 rgba(255, 255, 255, .055);
+
+  transition:
+    transform .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease;
+}
+
+.home-system-card::before {
+  top: 15px;
+  bottom: 15px;
+  width: 3px;
+}
+
+.home-system-card .menu-icon {
+  width: 48px;
+  height: 48px;
+  flex-basis: 48px;
+  border-radius: 11px;
+}
+
+.home-system-card .menu-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.home-system-card .menu-text strong {
+  font-size: 12px;
+  letter-spacing: .45px;
+}
+
+.home-system-card .menu-text small {
+  color: #b0c4d8;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.home-card-status {
+  margin-top: 6px;
+  font-size: 8px;
+  letter-spacing: 1.1px;
+}
+
+.home-card-arrow {
+  font-size: 27px;
+  color: #b5c9dc;
+}
+
+/* VANSON - ROYAL BLUE */
+
+.home-vanson {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(30, 126, 194, .15),
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      #123a5d,
+      #0a2037
+    );
+
+  border-color: #376c95;
+}
+
+.home-vanson .menu-icon {
+  background: linear-gradient(
+    145deg,
+    #42baff,
+    #0875cf
+  );
+
+  border-color: #83d5ff;
+  box-shadow: 0 4px 13px rgba(0, 133, 255, .24);
+}
+
+.home-vanson .home-card-status,
+.home-vanson .home-card-arrow {
+  color: #80d0ff;
+}
+
+.home-vanson:hover {
+  transform: translateY(-3px);
+  border-color: #6ac9ff;
+
+  box-shadow:
+    0 10px 23px rgba(0, 0, 0, .27),
+    0 0 16px rgba(36, 150, 225, .12);
+}
+
+/* ELITE - PLATINUM SILVER */
+
+.home-elite {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(196, 211, 226, .1),
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      #344456,
+      #182536
+    );
+
+  border-color: #73879c;
+}
+
+.home-elite .menu-icon {
+  background: linear-gradient(
+    145deg,
+    #71869b,
+    #34485d
+  );
+
+  border-color: #aebdce;
+  box-shadow: 0 4px 13px rgba(0, 0, 0, .25);
+}
+
+.home-elite .home-card-status,
+.home-elite .home-card-arrow {
+  color: #d5e0eb;
+}
+
+.home-elite:hover {
+  transform: translateY(-3px);
+  border-color: #d4e0eb;
+
+  box-shadow:
+    0 10px 23px rgba(0, 0, 0, .28),
+    0 0 15px rgba(210, 225, 240, .09);
+}
+
+/* FOOTER */
+
+.home-footer {
+  padding-top: 22px;
+  color: #738ba4;
+  letter-spacing: 1.2px;
+}
+
+.home-footer span {
+  color: #79bfe9;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .home-header {
+    min-height: 99px;
+    gap: 12px;
+    padding: 11px 12px;
+  }
+
+  .home-logo {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+  }
+
+  .home-system-card {
+    min-height: 83px;
+    padding: 11px;
+    gap: 11px;
+  }
+
+  .home-system-card .menu-icon {
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-header {
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .home-logo {
+    width: 61px;
+    height: 61px;
+    flex-basis: 61px;
+  }
+
+  .home-system-card {
+    min-height: 77px;
+  }
+}
+
 </style>
 
-
 </head>
-
 <body>
+
+  <!-- =====================================
+       MENU UTAMA
+  ====================================== -->
+
   <main class="shell">
-<!-- BAGIAN GIF DAN JUDUL -->
+
+
+<section id="homeView" class="home-view">
+
+  <!-- HEADER BRAND -->
+  <div class="home-header">
+
+<div class="home-logo">
+  <img
+    src="https://i.ibb.co.com/4nMTBJbB/Screenshot-1.png"
+    alt="Logo Auto Withdraw"
+  >
+</div>
+
+    <div class="home-heading">
+      <h1>AUTO WITHDRAW</h1>
+      <h2>MINITOTO</h2>
+      <p>INFORMASI &amp; LAPORAN WITHDRAW</p>
+    </div>
+
+  </div>
+
+  <div class="title-divider"></div>
+
+  <!-- PILIH SISTEM -->
+  <section class="feature-panel home-panel">
+
+    <div class="section-heading">
+      <div>
+        <h2>PILIH MENU</h2>
+        <p>Silakan pilih layanan yang akan digunakan.</p>
+      </div>
+    </div>
+
+    <div class="menu-list home-menu-list">
+
+      <!-- VANSON -->
+      <button
+        type="button"
+        class="menu-btn home-system-card home-vanson"
+        onclick="bukaSistem('vanson')"
+      >
+<span class="menu-icon">
+  <img
+    src="https://i.ibb.co.com/Y7FMnD5F/Screenshot-2.png"
+    alt="Logo Vanson"
+  >
+</span>
+
+        <span class="menu-text">
+          <strong>KENDALA WD VANSON</strong>
+          <small>Informasi, bantuan, dan laporan withdraw Vanson.</small>
+          
+        </span>
+
+        <span class="home-card-arrow">›</span>
+      </button>
+
+      <!-- ELITE -->
+      <button
+        type="button"
+        class="menu-btn home-system-card home-elite"
+        onclick="bukaSistem('elite')"
+      >
+ <span class="menu-icon">
+  <img
+    src="https://i.ibb.co.com/fY4M1z4G/Screenshot-3.png"
+    alt="Logo Elite"
+  >
+</span>
+
+        <span class="menu-text">
+          <strong>KENDALA WD ELITE</strong>
+          <small>Informasi, bantuan, dan laporan withdraw Elite.</small>
+          
+        </span>
+
+        <span class="home-card-arrow">›</span>
+      </button>
+
+    </div>
+
+  </section>
+
+  <footer class="home-footer">
+    © 2026 <span>BY YOGIK</span> · ALL RIGHTS RESERVED
+  </footer>
+
+</section>
+
+    <!-- =====================================
+         HALAMAN VANSON
+    ====================================== -->
+
+    <section id="vansonView" class="system-view" hidden>
+
+      
+<!-- HEADER VANSON -->
+
 <div class="hero">
   <div class="hero-gif">
     <img
@@ -1078,284 +2220,713 @@ textarea::-webkit-scrollbar-thumb:hover {
     >
   </div>
 
-<div class="hero-title">
-  <h1>KENDALA WITHDRAW VANSON</h1>
-</div>
+  <div class="hero-title">
+    <h1>KENDALA WITHDRAW VANSON</h1>
+  </div>
 </div>
 
-<!-- GARIS PEMISAH -->
 <div class="title-divider"></div>
 
-    <section>
-<section class="feature-panel">
+<!-- TOMBOL KEMBALI -->
 
-  <div class="section-heading">
-    <div>
-      <h2>Pilih Fitur</h2>
-      <p>Silakan pilih fitur yang ingin digunakan.</p>
-    </div>
+<div class="back-wrapper">
+  <button
+    type="button"
+    class="back-btn"
+    onclick="kembaliMenu()"
+  >
+    <span class="back-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5.5 9.5V21h13V9.5"></path>
+        <path d="M9.5 21v-7h5v7"></path>
+      </svg>
+    </span>
 
-    <a href="#menu-fitur" class="menu-count">Pilihan ↓</a>
-  </div>
+    <span class="back-label">MENU UTAMA</span>
 
-  <div class="menu-list" id="menu-fitur">
+    <span class="back-arrow">»</span>
+  </button>
+</div>
 
-    <button class="menu-btn active" data-menu="pending">
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M12 7v5l3 2"/>
-        </svg>
-      </span>
+<!-- PILIH FITUR VANSON -->
 
-      <span class="menu-text">
-        <strong>INFO GRUP WD PENDING</strong>
-        <small>Informasi WD pending</small>
-      </span>
-    </button>
+      <section class="feature-panel">
 
-    <button class="menu-btn" data-menu="bantu">
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"/>
-          <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"/>
-        </svg>
-      </span>
+        <div class="section-heading">
+          <div>
+            <h2>Pilih Fitur</h2>
+            <p>Silakan pilih fitur yang ingin digunakan.</p>
+          </div>
 
-      <span class="menu-text">
-        <strong>INFO GRUP BANTU WDKAN</strong>
-        <small>Permintaan bantuan WD</small>
-      </span>
-    </button>
-
-    <button class="menu-btn" data-menu="lapor-pending">
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M8 4H5a2 2 0 0 0-2 2v14h18V6a2 2 0 0 0-2-2h-3"/>
-          <rect x="8" y="2" width="8" height="4" rx="1"/>
-          <path d="M8 11h8M8 15h8"/>
-        </svg>
-      </span>
-
-      <span class="menu-text">
-        <strong>LAPOR GRUP VANSON WD PENDING</strong>
-        <small>Laporan WD masih pending</small>
-      </span>
-    </button>
-
-    <button class="menu-btn" data-menu="saldo">
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <rect x="2" y="5" width="20" height="14" rx="2"/>
-          <path d="M2 10h20M7 15h3"/>
-        </svg>
-      </span>
-
-      <span class="menu-text">
-        <strong>LAPOR GRUP VANSON SUKSES TAPI SALDO BELUM MASUK</strong>
-        <small>Laporan saldo belum diterima member</small>
-      </span>
-    </button>
-
-  </div>
-</section>
-
-    <section class="editor">
-
-      <div class="editor-heading">
-        <div>
           
-          <h3 id="editorTitle">Info Grup WD Pending</h3>
         </div>
+
+        <div class="menu-list" id="menu-fitur-vanson">
+
+          <button class="menu-btn active" data-menu="pending">
+            <span class="menu-icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+            </span>
+            <span class="menu-text">
+              <strong>INFO GRUP WD PENDING</strong>
+              <small>Informasi WD pending</small>
+            </span>
+          </button>
+
+          <button class="menu-btn" data-menu="bantu">
+            <span class="menu-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"/>
+                <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"/>
+              </svg>
+            </span>
+            <span class="menu-text">
+              <strong>INFO GRUP BANTU WDKAN</strong>
+              <small>Permintaan bantuan WD</small>
+            </span>
+          </button>
+
+          <button class="menu-btn" data-menu="lapor-pending">
+            <span class="menu-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 4H5a2 2 0 0 0-2 2v14h18V6a2 2 0 0 0-2-2h-3"/>
+                <rect x="8" y="2" width="8" height="4" rx="1"/>
+                <path d="M8 11h8M8 15h8"/>
+              </svg>
+            </span>
+            <span class="menu-text">
+              <strong>LAPOR GRUP VANSON WD PENDING</strong>
+              <small>Laporan WD masih pending</small>
+            </span>
+          </button>
+
+          <button class="menu-btn" data-menu="saldo">
+            <span class="menu-icon">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <path d="M2 10h20M7 15h3"/>
+              </svg>
+            </span>
+            <span class="menu-text">
+              <strong>LAPOR GRUP VANSON SUKSES TAPI SALDO BELUM MASUK</strong>
+              <small>Laporan saldo belum diterima member</small>
+            </span>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- EDITOR VANSON -->
+
+      <section class="editor">
+
+        <div class="editor-heading">
+          <div>
+            <h3 id="editorTitle">Info Grup WD Pending</h3>
+          </div>
+        </div>
+
+        <div id="workerArea" class="worker-area" hidden>
+          <label class="editor-label" for="workerSelect">
+            Worker
+          </label>
+
+          <select id="workerSelect">
+            <option value="@mnnibra">@mnnibra</option>
+            <option value="@MNrajja">@MNrajja</option>
+            <option value="@mntiopraa">@mntiopraa</option>
+            <option value="@mnajiee">@mnajiee</option>
+            <option value="@MNaagungg">@MNaagungg</option>
+          </select>
+        </div>
+
+        <textarea
+          id="dataInput"
+          placeholder="Masukkan data di sini..."
+        ></textarea>
+
+        <div class="notes-area">
+          <label class="editor-label" for="notesInput">
+            CATATAN TAMBAHAN
+          </label>
+
+          <textarea
+            id="notesInput"
+            placeholder="Tambahkan catatan jika diperlukan..."
+          ></textarea>
+        </div>
+
+        <div class="button-row">
+          <button class="action-btn copy-btn" id="copyBtn">
+            SALIN DATA
+          </button>
+
+          <button class="action-btn clear-btn" id="clearBtn">
+            HAPUS DATA
+          </button>
+        </div>
+
+      </section>
+
+      <footer>
+        © 2026 <span>BY YOGIK</span> · ALL RIGHTS RESERVED
+      </footer>
+
+      <div class="toast" id="toast">
+        Data berhasil disalin.
       </div>
 
-      <div id="workerArea" class="worker-area" hidden>
-        <label class="editor-label" for="workerSelect">
-          Worker
-        </label>
-        <select id="workerSelect">
-          <option value="@mnnibra">@mnnibra</option>
-          <option value="@MNrajja">@MNrajja</option>
-		  <option value="@MNrajja">@mntiopraa</option>
-		  <option value="@MNrajja">@mnajiee</option>
-		  <option value="@MNrajja">@MNaagungg</option>
-        </select>
-      </div>
-
-
-<textarea
-  id="dataInput"
-  placeholder="Masukkan data di sini..."
-></textarea>
-
-<div class="notes-area">
-  <label class="editor-label" for="notesInput">CATATAN TAMBAHAN</label>
-  <textarea
-    id="notesInput"
-    placeholder="Tambahkan catatan jika diperlukan..."
-  ></textarea>
-</div>
-
-<div class="button-row">
-  <button class="action-btn copy-btn" id="copyBtn">
-    SALIN DATA
-  </button>
-  <button class="action-btn clear-btn" id="clearBtn">
-    HAPUS DATA
-  </button>
-</div>
 
     </section>
 
-<footer>
-  © 2026 <span>BY YOGIK</span> · ALL RIGHTS RESERVED
-</footer>
 
-  </main>
 
-  <div class="toast" id="toast">Data berhasil disalin.</div>
+<!-- =====================================
+     HALAMAN ELITE
+====================================== -->
+
+<section id="eliteView" class="system-view" hidden>
+
+
+<!-- HEADER ELITE -->
+
+<div class="hero">
+  <div class="hero-gif">
+    <img
+      src="https://www.image2url.com/r2/default/gifs/1796676810287-a2189e09-d311-4091-a08f-ff855df3733c.gif"
+      alt="Animasi Elite"
+    >
+  </div>
+
+  <div class="hero-title">
+    <h1>KENDALA WITHDRAW ELITE</h1>
+  </div>
+</div>
+
+<div class="title-divider"></div>
+
+<!-- TOMBOL KEMBALI -->
+
+<div class="back-wrapper">
+  <button
+    type="button"
+    class="back-btn"
+    onclick="kembaliMenu()"
+  >
+    <span class="back-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5.5 9.5V21h13V9.5"></path>
+        <path d="M9.5 21v-7h5v7"></path>
+      </svg>
+    </span>
+
+    <span class="back-label">MENU UTAMA</span>
+
+    <span class="back-arrow">»</span>
+  </button>
+</div>
+
+<!-- PILIH FITUR ELITE -->
+
+  <section class="feature-panel">
+
+    <div class="section-heading">
+      <div>
+        <h2>Pilih Fitur</h2>
+        <p>Silakan pilih fitur yang ingin digunakan.</p>
+      </div>
+
+    </div>
+
+    <div class="menu-list" id="menu-fitur-elite">
+
+      <button type="button" class="menu-btn elite-menu-btn active" data-elite-menu="pending">
+        <span class="menu-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </span>
+        <span class="menu-text">
+          <strong>INFO GRUP WD PENDING</strong>
+          <small>Informasi WD pending</small>
+        </span>
+      </button>
+
+      <button type="button" class="menu-btn elite-menu-btn" data-elite-menu="bantu">
+        <span class="menu-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"/>
+            <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"/>
+          </svg>
+        </span>
+        <span class="menu-text">
+          <strong>INFO GRUP BANTU WDKAN</strong>
+          <small>Permintaan bantuan WD</small>
+        </span>
+      </button>
+
+      <button type="button" class="menu-btn elite-menu-btn" data-elite-menu="lapor-pending">
+        <span class="menu-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M8 4H5a2 2 0 0 0-2 2v14h18V6a2 2 0 0 0-2-2h-3"/>
+            <rect x="8" y="2" width="8" height="4" rx="1"/>
+            <path d="M8 11h8M8 15h8"/>
+          </svg>
+        </span>
+        <span class="menu-text">
+          <strong>LAPOR GRUP ELITE TRANSFER ERROR</strong>
+          <small>Laporan WD Api Call Error</small>
+        </span>
+      </button>
+
+      <button type="button" class="menu-btn elite-menu-btn" data-elite-menu="saldo">
+        <span class="menu-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <path d="M2 10h20M7 15h3"/>
+          </svg>
+        </span>
+        <span class="menu-text">
+          <strong>LAPOR GRUP ELITE SUKSES TAPI SALDO BELUM MASUK</strong>
+          <small>Laporan saldo belum diterima member</small>
+        </span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- EDITOR ELITE -->
+
+  <section class="editor">
+
+    <div class="editor-heading">
+      <div>
+        <h3 id="eliteEditorTitle">Info Grup WD Pending</h3>
+      </div>
+    </div>
+
+    <div id="eliteWorkerArea" class="worker-area" hidden>
+      <label class="editor-label" for="eliteWorkerSelect">
+        Worker
+      </label>
+
+      <select id="eliteWorkerSelect">
+        <option value="@mnnibra">@mnnibra</option>
+        <option value="@MNrajja">@MNrajja</option>
+        <option value="@mntiopraa">@mntiopraa</option>
+        <option value="@mnajiee">@mnajiee</option>
+        <option value="@MNaagungg">@MNaagungg</option>
+      </select>
+    </div>
+
+    <textarea
+      id="eliteDataInput"
+      placeholder="Masukkan data di sini..."
+    ></textarea>
+
+    <div class="notes-area">
+      <label class="editor-label" for="eliteNotesInput">
+        CATATAN TAMBAHAN
+      </label>
+
+      <textarea
+        id="eliteNotesInput"
+        placeholder="Tambahkan catatan jika diperlukan..."
+      ></textarea>
+    </div>
+
+    <div class="button-row">
+      <button type="button" class="action-btn" id="eliteCopyBtn">
+        SALIN DATA
+      </button>
+
+      <button type="button" class="action-btn" id="eliteClearBtn">
+        HAPUS DATA
+      </button>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 <span>BY YOGIK</span> · ALL RIGHTS RESERVED
+  </footer>
+
+  <div class="toast" id="eliteToast">
+    Data berhasil disalin.
+  </div>
+
+</section>
+</main>
 
   <script>
-    const menuButtons = document.querySelectorAll(".menu-btn");
-    const editorTitle = document.getElementById("editorTitle");
-    const dataInput = document.getElementById("dataInput");
-    const notesInput = document.getElementById("notesInput");
-    const workerArea = document.getElementById("workerArea");
-    const workerSelect = document.getElementById("workerSelect");
-    const copyBtn = document.getElementById("copyBtn");
-    const clearBtn = document.getElementById("clearBtn");
-    const toast = document.getElementById("toast");
+// =========================================
+// NAVIGASI HALAMAN
+// =========================================
 
-    let currentMenu = "pending";
-    let toastTimer;
+const homeView = document.getElementById("homeView");
+const vansonView = document.getElementById("vansonView");
+const eliteView = document.getElementById("eliteView");
 
-    const menuData = {
-      pending: {
-        title: "Info Grup WD Pending",
-        data: "",
-        notes: "Untuk wd ini masih pending ya abang dan kakak"
-      },
+function bukaSistem(sistem) {
+  homeView.hidden = true;
+  vansonView.hidden = sistem !== "vanson";
+  eliteView.hidden = sistem !== "elite";
 
-      bantu: {
-        title: "Info Grup Bantu WD-kan",
-        data: "",
-        notes: "Tolong bantu wdkan ya @mnnibra"
-      },
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-"lapor-pending": {
-  title: "Lapor Grup Vanson WD Pending",
-  data: "",
-  notes: "Mohon bantuannya untuk pengecekan kembali Reff tersebut team dan konfirmasi status final transaksinya team"
-},
+function kembaliMenu() {
+  homeView.hidden = false;
+  vansonView.hidden = true;
+  eliteView.hidden = true;
 
-      saldo: {
-        title: "Lapor Grup Vanson Sukses Tapi Saldo Belum Masuk",
-        data: "",
-        notes: "Mohon bantuannya untuk pengecekan transaksi ini team, bukti sudah sukses namun saldonya belum ada masuk ke rekening penerima"
-      }
-    };
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-    function storageKey(menu, type) {
-      return "vanson_" + menu + "_" + type;
-    }
+
+// =========================================
+// ELEMEN VANSON
+// =========================================
+
+const menuButtons = document.querySelectorAll("#vansonView .menu-btn");
+const editorTitle = document.getElementById("editorTitle");
+const dataInput = document.getElementById("dataInput");
+const notesInput = document.getElementById("notesInput");
+const workerArea = document.getElementById("workerArea");
+const workerSelect = document.getElementById("workerSelect");
+const copyBtn = document.getElementById("copyBtn");
+const clearBtn = document.getElementById("clearBtn");
+const toast = document.getElementById("toast");
+
+let currentMenu = "pending";
+let toastTimer;
+
+
+// =========================================
+// ELEMEN ELITE
+// =========================================
+
+const eliteMenuButtons = document.querySelectorAll(".elite-menu-btn");
+const eliteEditorTitle = document.getElementById("eliteEditorTitle");
+const eliteDataInput = document.getElementById("eliteDataInput");
+const eliteNotesInput = document.getElementById("eliteNotesInput");
+const eliteWorkerArea = document.getElementById("eliteWorkerArea");
+const eliteWorkerSelect = document.getElementById("eliteWorkerSelect");
+const eliteCopyBtn = document.getElementById("eliteCopyBtn");
+const eliteClearBtn = document.getElementById("eliteClearBtn");
+const eliteToast = document.getElementById("eliteToast");
+
+let eliteCurrentMenu = "pending";
+let eliteToastTimer;
+
+
+// =========================================
+// DATA VANSON
+// =========================================
+
+const menuData = {
+  pending: {
+    title: "Info Grup WD Pending",
+    data: "",
+    notes: "Untuk wd ini masih pending ya abang dan kakak"
+  },
+
+  bantu: {
+    title: "Info Grup Bantu WD-kan",
+    data: "",
+    notes: "Tolong bantu wdkan ya @mnnibra"
+  },
+
+  "lapor-pending": {
+    title: "Lapor Grup Vanson WD Pending",
+    data: "",
+    notes: "Mohon bantuannya untuk pengecekan kembali Reff tersebut team dan konfirmasi status final transaksinya team"
+  },
+
+  saldo: {
+    title: "Lapor Grup Vanson Sukses Tapi Saldo Belum Masuk",
+    data: "",
+    notes: "Mohon bantuannya untuk pengecekan transaksi ini team, bukti sudah sukses namun saldonya belum ada masuk ke rekening penerima"
+  }
+};
+
+
+// =========================================
+// DATA ELITE
+// =========================================
+
+const eliteMenuData = {
+  pending: {
+    title: "Info Grup WD Pending",
+    data: "",
+    notes: "Untuk wd ini masih pending ya abang dan kakak"
+  },
+
+  bantu: {
+    title: "Info Grup Bantu WD-kan",
+    data: "",
+    notes: "Tolong bantu wdkan ya @mnnibra"
+  },
+
+  "lapor-pending": {
+    title: "Lapor Grup Elite WD Pending",
+    data: "",
+    notes: "Mohon bantuannya untuk pengecekan kembali Reff tersebut team dan konfirmasi status final transaksinya team"
+  },
+
+  saldo: {
+    title: "Lapor Grup Elite Sukses Tapi Saldo Belum Masuk",
+    data: "",
+    notes: "Mohon bantuannya untuk pengecekan transaksi ini team, bukti sudah sukses namun saldonya belum ada masuk ke rekening penerima"
+  }
+};
+
+
+// =========================================
+// PENYIMPANAN VANSON
+// =========================================
+
+function storageKey(menu, type) {
+  return "vanson_" + menu + "_" + type;
+}
 
 function loadMenu(menu) {
-  dataInput.value = "";
-  notesInput.value = menuData[menu].notes;
+  dataInput.value = localStorage.getItem(storageKey(menu, "data"))
+    ?? menuData[menu].data;
+
+  notesInput.value = localStorage.getItem(storageKey(menu, "notes"))
+    ?? menuData[menu].notes;
 
   editorTitle.textContent = menuData[menu].title;
-
   workerArea.hidden = menu !== "bantu";
+
+  const savedWorker = localStorage.getItem(storageKey(menu, "worker"));
+
+  if (savedWorker && [...workerSelect.options].some(o => o.value === savedWorker)) {
+    workerSelect.value = savedWorker;
+  }
 }
 
 function saveCurrentMenu() {
+  localStorage.setItem(storageKey(currentMenu, "data"), dataInput.value);
+  localStorage.setItem(storageKey(currentMenu, "notes"), notesInput.value);
+  localStorage.setItem(storageKey(currentMenu, "worker"), workerSelect.value);
 }
 
-    function switchMenu(menu) {
-      if (!menuData[menu]) return;
+function switchMenu(menu) {
+  if (!menuData[menu]) return;
 
-      saveCurrentMenu();
-      currentMenu = menu;
+  saveCurrentMenu();
+  currentMenu = menu;
 
-      menuButtons.forEach(button => {
-        button.classList.toggle(
-          "active",
-          button.dataset.menu === menu
-        );
-      });
+  menuButtons.forEach(button => {
+    button.classList.toggle("active", button.dataset.menu === menu);
+  });
 
-      loadMenu(menu);
+  loadMenu(menu);
+}
+
+menuButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    switchMenu(button.dataset.menu);
+  });
+});
+
+dataInput.addEventListener("input", saveCurrentMenu);
+notesInput.addEventListener("input", saveCurrentMenu);
+
+workerSelect.addEventListener("change", () => {
+  if (currentMenu !== "bantu") return;
+
+  const pilihan = workerSelect.value;
+  const polaWorker = /@(?:mnnibra|MNrajja|mntiopraa|mnajiee|MNaagungg)/gi;
+
+  if (polaWorker.test(notesInput.value)) {
+    notesInput.value = notesInput.value.replace(
+      /@(?:mnnibra|MNrajja|mntiopraa|mnajiee|MNaagungg)/gi,
+      pilihan
+    );
+  } else {
+    notesInput.value = notesInput.value.trim()
+      ? notesInput.value.trim() + " " + pilihan
+      : "Tolong bantu wdkan ya " + pilihan;
+  }
+
+  saveCurrentMenu();
+});
+
+
+// =========================================
+// PENYIMPANAN ELITE
+// =========================================
+
+function eliteStorageKey(menu, type) {
+  return "elite_" + menu + "_" + type;
+}
+
+function loadEliteMenu(menu) {
+  eliteDataInput.value = localStorage.getItem(eliteStorageKey(menu, "data"))
+    ?? eliteMenuData[menu].data;
+
+  eliteNotesInput.value = localStorage.getItem(eliteStorageKey(menu, "notes"))
+    ?? eliteMenuData[menu].notes;
+
+  eliteEditorTitle.textContent = eliteMenuData[menu].title;
+  eliteWorkerArea.style.display = menu === "bantu" ? "block" : "none";
+
+  const savedWorker = localStorage.getItem(eliteStorageKey(menu, "worker"));
+
+  if (savedWorker && [...eliteWorkerSelect.options].some(o => o.value === savedWorker)) {
+    eliteWorkerSelect.value = savedWorker;
+  }
+}
+
+function saveEliteCurrentMenu() {
+  localStorage.setItem(eliteStorageKey(eliteCurrentMenu, "data"), eliteDataInput.value);
+  localStorage.setItem(eliteStorageKey(eliteCurrentMenu, "notes"), eliteNotesInput.value);
+  localStorage.setItem(eliteStorageKey(eliteCurrentMenu, "worker"), eliteWorkerSelect.value);
+}
+
+function switchEliteMenu(menu) {
+  if (!eliteMenuData[menu]) return;
+
+  saveEliteCurrentMenu();
+  eliteCurrentMenu = menu;
+
+  eliteMenuButtons.forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.eliteMenu === menu
+    );
+  });
+
+  loadEliteMenu(menu);
+}
+
+eliteMenuButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    switchEliteMenu(button.dataset.eliteMenu);
+  });
+});
+
+eliteDataInput.addEventListener("input", saveEliteCurrentMenu);
+eliteNotesInput.addEventListener("input", saveEliteCurrentMenu);
+
+eliteWorkerSelect.addEventListener("change", () => {
+  if (eliteCurrentMenu !== "bantu") return;
+
+  const pilihan = eliteWorkerSelect.value;
+  const polaWorker = /@(?:mnnibra|MNrajja|mntiopraa|mnajiee|MNaagungg)/gi;
+
+  if (polaWorker.test(eliteNotesInput.value)) {
+    eliteNotesInput.value = eliteNotesInput.value.replace(
+      /@(?:mnnibra|MNrajja|mntiopraa|mnajiee|MNaagungg)/gi,
+      pilihan
+    );
+  } else {
+    eliteNotesInput.value = eliteNotesInput.value.trim()
+      ? eliteNotesInput.value.trim() + " " + pilihan
+      : "Tolong bantu wdkan ya " + pilihan;
+  }
+
+  saveEliteCurrentMenu();
+});
+
+
+// =========================================
+// TOAST VANSON DAN ELITE
+// =========================================
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2000);
+}
+
+function showEliteToast(message) {
+  eliteToast.textContent = message;
+  eliteToast.classList.add("show");
+
+  clearTimeout(eliteToastTimer);
+
+  eliteToastTimer = setTimeout(() => {
+    eliteToast.classList.remove("show");
+  }, 2000);
+}
+
+
+// =========================================
+// SALIN DATA
+// =========================================
+
+async function copyText(text) {
+  if (!text.trim()) {
+    showToast("Belum ada data untuk disalin.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Data berhasil disalin.");
+  } catch (error) {
+    const temporary = document.createElement("textarea");
+    temporary.value = text;
+    temporary.style.position = "fixed";
+    temporary.style.opacity = "0";
+
+    document.body.appendChild(temporary);
+    temporary.select();
+
+    try {
+      document.execCommand("copy");
+      showToast("Data berhasil disalin.");
+    } catch (copyError) {
+      showToast("Gagal menyalin data.");
     }
 
-    menuButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        switchMenu(button.dataset.menu);
-      });
-    });
+    temporary.remove();
+  }
+}
 
-    dataInput.addEventListener("input", saveCurrentMenu);
-    notesInput.addEventListener("input", saveCurrentMenu);
+async function copyTextElite(text) {
+  if (!text.trim()) {
+    showEliteToast("Belum ada data untuk disalin.");
+    return;
+  }
 
-    workerSelect.addEventListener("change", () => {
-      if (currentMenu !== "bantu") return;
+  try {
+    await navigator.clipboard.writeText(text);
+    showEliteToast("Data Elite berhasil disalin.");
+  } catch (error) {
+    const temporary = document.createElement("textarea");
+    temporary.value = text;
+    temporary.style.position = "fixed";
+    temporary.style.opacity = "0";
 
-      const pilihan = workerSelect.value;
-      const polaWorker = /@(?:mnnibra|MNrajja)/gi;
+    document.body.appendChild(temporary);
+    temporary.select();
 
-      if (polaWorker.test(notesInput.value)) {
-        notesInput.value = notesInput.value.replace(
-          /@(?:mnnibra|MNrajja)/gi,
-          pilihan
-        );
-      } else {
-        notesInput.value = notesInput.value.trim()
-          ? notesInput.value.trim() + " " + pilihan
-          : "Tolong bantukan wdkan ya " + pilihan;
-      }
-
-      saveCurrentMenu();
-    });
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-
-      clearTimeout(toastTimer);
-
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 2000);
+    try {
+      document.execCommand("copy");
+      showEliteToast("Data Elite berhasil disalin.");
+    } catch (copyError) {
+      showEliteToast("Gagal menyalin data Elite.");
     }
 
-    async function copyText(text) {
-      if (!text.trim()) {
-        showToast("Belum ada data untuk disalin.");
-        return;
-      }
-
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("Data berhasil disalin.");
-      } catch (error) {
-        const temporary = document.createElement("textarea");
-
-        temporary.value = text;
-        temporary.style.position = "fixed";
-        temporary.style.opacity = "0";
-
-        document.body.appendChild(temporary);
-        temporary.select();
-
-        try {
-          document.execCommand("copy");
-          showToast("Data berhasil disalin.");
-        } catch (copyError) {
-          showToast("Gagal menyalin data.");
-        }
-
-        temporary.remove();
-      }
-    }
+    temporary.remove();
+  }
+}
 
 
 function formatDataPending(teks, catatan) {
@@ -1702,6 +3273,97 @@ const garis = "=".repeat(refTerpanjang);
 }
 
 
+function formatLaporPendingElite(teks, catatan) {
+  const polaTanggal = /^\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}:\d{2}\s*$/i;
+
+  const baris = teks.split(/\r?\n/);
+  const awalData = [];
+
+  // Cari awal setiap transaksi
+  baris.forEach((b, index) => {
+    if (polaTanggal.test(b)) {
+      awalData.push(index);
+    }
+  });
+
+  if (awalData.length === 0 && teks.trim()) {
+    awalData.push(0);
+  }
+
+  const daftarHasil = [];
+
+  for (let i = 0; i < awalData.length; i++) {
+    const mulai = awalData[i];
+    const selesai = awalData[i + 1] ?? baris.length;
+    const bagian = baris.slice(mulai, selesai).join("\n");
+    const barisBagian = bagian.split(/\r?\n/);
+
+    // Ref.No
+    const refCocok = bagian.match(
+      /\b(WDMINI-[A-Za-z0-9._-]+|MINI-[A-Za-z0-9._-]+)\b/
+    );
+    const ref = refCocok ? refCocok[1] : "";
+
+    // Tanggal
+    const tanggalCocok = bagian.match(
+      /\b\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\b/i
+    );
+    const tanggal = tanggalCocok ? tanggalCocok[0] : "";
+
+    // Nominal
+    let nominal = "";
+
+    for (const b of barisBagian) {
+      const cocok = b.trim().match(
+        /^\d{1,3}(?:[.,]\d{3})+$/
+      );
+
+      if (cocok) {
+        nominal = cocok[0];
+        break;
+      }
+    }
+
+    // Status
+    let status = "";
+
+    if (/\bAPI_ERROR\b/i.test(bagian)) {
+      status = "TRANSFER ERROR";
+    } else if (/\bFAILED\b/i.test(bagian)) {
+      status = "FAILED";
+    } else if (/\bSUCCESS\b/i.test(bagian)) {
+      status = "SUCCESS";
+    } else if (/\bPENDING\b/i.test(bagian)) {
+      status = "PENDING";
+    } else if (/\bPROCESSING\b/i.test(bagian)) {
+      status = "PROCESSING";
+    }
+
+    if (ref || nominal || tanggal || status) {
+      daftarHasil.push([
+        "Ref.No : " + ref,
+        "Nominal : " + nominal,
+        "Tanggal : " + tanggal,
+        "Status : " + status
+      ].join("\n"));
+    }
+  }
+
+  const isiData = daftarHasil.join("\n\n");
+  const garis = "=".repeat(32);
+
+  let hasil = isiData;
+
+  if (hasil) {
+    hasil += "\n\n" + garis;
+  }
+
+  if (catatan.trim()) {
+    hasil += "\n\n" + catatan.trim();
+  }
+
+  return hasil;
+}
 
 function formatLaporSaldo(teks, catatan) {
   const polaTanggal = /^\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}:\d{2}\s*$/i;
@@ -1835,8 +3497,11 @@ function formatLaporSaldo(teks, catatan) {
 }
 
 
-copyBtn.addEventListener("click", () => {
+// =========================================================
+// COPY DATA VANSON
+// =========================================================
 
+copyBtn.addEventListener("click", () => {
   saveCurrentMenu();
 
   let hasil = dataInput.value.trim();
@@ -1846,11 +3511,7 @@ copyBtn.addEventListener("click", () => {
     hasil = formatDataPending(hasil, catatan);
 
   } else if (currentMenu === "bantu") {
-    hasil = formatDataBantu(
-      hasil,
-      catatan,
-      workerSelect.value
-    );
+    hasil = formatDataBantu(hasil, catatan, workerSelect.value);
 
   } else if (currentMenu === "lapor-pending") {
     hasil = formatLaporPending(hasil, catatan);
@@ -1859,12 +3520,9 @@ copyBtn.addEventListener("click", () => {
     hasil = formatLaporSaldo(hasil, catatan);
 
   } else if (catatan) {
-    hasil = hasil
-      ? hasil + "\n\n" + catatan
-      : catatan;
+    hasil = hasil ? hasil + "\n\n" + catatan : catatan;
   }
 
-  // Jalankan animasi dan salin data
   copyBtn.classList.remove("berhasil");
   void copyBtn.offsetWidth;
   copyBtn.classList.add("berhasil");
@@ -1876,17 +3534,87 @@ copyBtn.addEventListener("click", () => {
   copyText(hasil);
 });
 
-clearBtn.addEventListener("click", () => {
 
+// =========================================================
+// HAPUS DATA VANSON
+// =========================================================
+
+clearBtn.addEventListener("click", () => {
   clearBtn.classList.remove("menghapus");
   void clearBtn.offsetWidth;
   clearBtn.classList.add("menghapus");
 
   dataInput.value = "";
+  saveCurrentMenu();
+
   showToast("Data berhasil dihapus.");
 });
 
+
+// =========================================================
+// COPY DATA ELITE
+// =========================================================
+
+eliteCopyBtn.addEventListener("click", () => {
+  saveEliteCurrentMenu();
+
+  let hasil = eliteDataInput.value.trim();
+  const catatan = eliteNotesInput.value.trim();
+
+  if (eliteCurrentMenu === "pending") {
+    hasil = formatDataPending(hasil, catatan);
+
+  } else if (eliteCurrentMenu === "bantu") {
+    hasil = formatDataBantu(
+      hasil,
+      catatan,
+      eliteWorkerSelect.value
+    );
+
+  } else if (eliteCurrentMenu === "lapor-pending") {
+    hasil = formatLaporPendingElite(hasil, catatan);
+
+  } else if (eliteCurrentMenu === "saldo") {
+    hasil = formatLaporSaldo(hasil, catatan);
+
+  } else if (catatan) {
+    hasil = hasil ? hasil + "\n\n" + catatan : catatan;
+  }
+
+  eliteCopyBtn.classList.remove("berhasil");
+  void eliteCopyBtn.offsetWidth;
+  eliteCopyBtn.classList.add("berhasil");
+
+  setTimeout(() => {
+    eliteCopyBtn.classList.remove("berhasil");
+  }, 700);
+
+  copyTextElite(hasil);
+});
+
+
+// =========================================================
+// HAPUS DATA ELITE
+// =========================================================
+
+eliteClearBtn.addEventListener("click", () => {
+  eliteClearBtn.classList.remove("menghapus");
+  void eliteClearBtn.offsetWidth;
+  eliteClearBtn.classList.add("menghapus");
+
+  eliteDataInput.value = "";
+  saveEliteCurrentMenu();
+
+  showEliteToast("Data berhasil dihapus.");
+});
+
+
+// =========================================================
+// INISIALISASI
+// =========================================================
+
 loadMenu(currentMenu);
+loadEliteMenu(eliteCurrentMenu);
 
   </script>
 </body>
