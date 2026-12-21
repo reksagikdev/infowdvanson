@@ -3178,6 +3178,170 @@ if (sisaBarisTanggal) {
 }
 
 
+function formatDataBantuElite(teks, catatan, worker) {
+  const polaTanggal = /^\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}(?::\d{2})?/i;
+
+  const baris = teks.split(/\r?\n/);
+  const awalData = [];
+
+  baris.forEach((b, index) => {
+    if (polaTanggal.test(b)) awalData.push(index);
+  });
+
+  if (awalData.length === 0 && teks.trim()) {
+    awalData.push(0);
+  }
+
+  const daftarHasil = [];
+
+  for (let i = 0; i < awalData.length; i++) {
+    const mulai = awalData[i];
+    const selesai = awalData[i + 1] ?? baris.length;
+
+    const bagian = baris.slice(mulai, selesai).join("\n");
+
+    const barisBagian = bagian
+      .split(/\r?\n/)
+      .map(b => b.trim())
+      .filter(Boolean);
+
+    // Ambil tanggal
+    const tanggalCocok = bagian.match(
+      /\b\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\b/i
+    );
+
+    const tanggal = tanggalCocok
+      ? tanggalCocok[0]
+      : "";
+
+    // Ambil bank
+    let bank = "";
+
+    const posisiTanggal = barisBagian.findIndex(b =>
+      polaTanggal.test(b)
+    );
+
+    if (posisiTanggal !== -1) {
+      const barisTanggal = barisBagian[posisiTanggal];
+
+      const sisaTanggal = barisTanggal.replace(
+        /^\s*\d{1,2}\s+(?:Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}(?::\d{2})?\s*/i,
+        ""
+      ).trim();
+
+      if (sisaTanggal) {
+        bank = sisaTanggal;
+      } else {
+        for (let j = posisiTanggal + 1; j < barisBagian.length; j++) {
+          const nilai = barisBagian[j];
+
+          if (/^\d{6,20}$/.test(nilai)) break;
+
+          if (/^[a-zA-Z][a-zA-Z0-9 .&_-]{1,30}$/.test(nilai)) {
+            bank = nilai;
+            break;
+          }
+        }
+      }
+    }
+
+    // Hapus baris tanggal
+    const data = barisBagian.filter(b => !polaTanggal.test(b));
+
+    // Nomor rekening
+    const posisiNomor = data.findIndex(b =>
+      /^\d{6,20}$/.test(b)
+    );
+
+    const nomorRekening = posisiNomor !== -1
+      ? data[posisiNomor]
+      : "";
+
+    // Nama rekening
+    const nama = posisiNomor !== -1 && data[posisiNomor + 1]
+      ? data[posisiNomor + 1]
+      : "";
+
+    // Nominal
+    let nominal = "";
+
+    for (const b of data) {
+      if (/^\d{1,3}(?:[.,]\d{3})+$/.test(b)) {
+        nominal = b;
+        break;
+      }
+    }
+
+    // ID setelah nominal
+    let id = "";
+
+    const posisiNominal = data.findIndex(b => b === nominal);
+
+    if (posisiNominal !== -1) {
+      for (let j = posisiNominal + 1; j < data.length; j++) {
+        const nilai = data[j];
+
+        if (
+          /^[a-zA-Z0-9_-]{2,50}$/.test(nilai) &&
+          !/^MINI-/i.test(nilai) &&
+          !/^WDMINI-/i.test(nilai) &&
+          !/^01[a-f0-9-]{20,}$/i.test(nilai)
+        ) {
+          id = nilai;
+          break;
+        }
+      }
+    }
+
+    // Status transaksi Elite
+    let status = "";
+
+    if (/\bAPI_ERROR\b/i.test(bagian)) {
+      status = "TRANSFER ERROR";
+    } else if (/\bFAILED\b/i.test(bagian)) {
+      status = "FAILED";
+    } else if (/\bSUCCESS\b/i.test(bagian)) {
+      status = "SUCCESS";
+    } else if (/\bPENDING\b/i.test(bagian)) {
+      status = "PENDING";
+    } else if (/\bPROCESSING\b/i.test(bagian)) {
+      status = "PROCESSING";
+    }
+
+    if (id || nama || bank || nomorRekening || nominal) {
+
+    daftarHasil.push([
+      "ID : " + id,
+      "Nama Rekening : " + nama,
+      "Bank : " + bank,
+      "Nomor Rekening : `" + nomorRekening + "`",
+      "Nominal : `" + nominal + "`",
+      "Keterangan : ELITE " + status + " " +
+        tanggal.toUpperCase() + " SUDAH DIMANUALKAN"
+    ].join("\n"));
+    }
+  }
+
+  const isiData = daftarHasil.join("\n\n");
+  const garis = "=".repeat(30);
+
+  let hasil = isiData;
+
+  if (hasil) {
+    hasil += "\n\n" + garis;
+  }
+
+  if (catatan.trim()) {
+    hasil += (hasil ? "\n\n" : "") + catatan.trim();
+  }
+
+  if (hasil && worker && !hasil.includes(worker)) {
+    hasil += "\n" + worker;
+  }
+
+  return hasil;
+}
+
 
 function formatLaporPending(teks, catatan) {
   const polaTanggal = /^\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}:\d{2}\s*$/i;
@@ -3564,12 +3728,12 @@ eliteCopyBtn.addEventListener("click", () => {
   if (eliteCurrentMenu === "pending") {
     hasil = formatDataPending(hasil, catatan);
 
-  } else if (eliteCurrentMenu === "bantu") {
-    hasil = formatDataBantu(
-      hasil,
-      catatan,
-      eliteWorkerSelect.value
-    );
+} else if (eliteCurrentMenu === "bantu") {
+  hasil = formatDataBantuElite(
+    hasil,
+    catatan,
+    eliteWorkerSelect.value
+  );
 
   } else if (eliteCurrentMenu === "lapor-pending") {
     hasil = formatLaporPendingElite(hasil, catatan);
