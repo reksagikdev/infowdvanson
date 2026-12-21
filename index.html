@@ -2272,7 +2272,7 @@ textarea::-webkit-scrollbar-thumb:hover {
               </svg>
             </span>
             <span class="menu-text">
-              <strong>INFO GRUP WD PENDING</strong>
+              <strong>INFO GRUP CS MALAM WD VANSON PENDING</strong>
               <small>Informasi WD pending</small>
             </span>
           </button>
@@ -2285,7 +2285,7 @@ textarea::-webkit-scrollbar-thumb:hover {
               </svg>
             </span>
             <span class="menu-text">
-              <strong>INFO GRUP BANTU WDKAN</strong>
+              <strong>INFO GRUP CS MALAM BANTU WDKAN</strong>
               <small>Permintaan bantuan WD</small>
             </span>
           </button>
@@ -2453,7 +2453,7 @@ textarea::-webkit-scrollbar-thumb:hover {
           </svg>
         </span>
         <span class="menu-text">
-          <strong>INFO GRUP WD PENDING</strong>
+          <strong>INFO GRUP CS MALAM WD ELITE PENDING</strong>
           <small>Informasi WD pending</small>
         </span>
       </button>
@@ -2466,7 +2466,7 @@ textarea::-webkit-scrollbar-thumb:hover {
           </svg>
         </span>
         <span class="menu-text">
-          <strong>INFO GRUP BANTU WDKAN</strong>
+          <strong>INFO GRUP CS MALAM BANTU WDKAN</strong>
           <small>Permintaan bantuan WD</small>
         </span>
       </button>
@@ -2493,8 +2493,8 @@ textarea::-webkit-scrollbar-thumb:hover {
           </svg>
         </span>
         <span class="menu-text">
-          <strong>LAPOR GRUP ELITE SUKSES TAPI SALDO BELUM MASUK</strong>
-          <small>Laporan saldo belum diterima member</small>
+          <strong>LAPOR GRUP ELITE WD PENDING</strong>
+          <small>Laporan WD pending</small>
         </span>
       </button>
 
@@ -2589,6 +2589,18 @@ function kembaliMenu() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// =========================================
+// RESET SEMUA DATA SAAT REFRESH
+// =========================================
+
+Object.keys(localStorage).forEach(key => {
+  if (
+    key.startsWith("vanson_") ||
+    key.startsWith("elite_")
+  ) {
+    localStorage.removeItem(key);
+  }
+});
 
 // =========================================
 // ELEMEN VANSON
@@ -2634,7 +2646,7 @@ const menuData = {
   pending: {
     title: "Info Grup WD Pending",
     data: "",
-    notes: "Untuk wd ini masih pending ya abang dan kakak"
+    notes: "Untuk wd ini masih pending vanson ya abang dan kakak"
   },
 
   bantu: {
@@ -2665,7 +2677,7 @@ const eliteMenuData = {
   pending: {
     title: "Info Grup WD Pending",
     data: "",
-    notes: "Untuk wd ini masih pending ya abang dan kakak"
+    notes: "Untuk wd ini masih pending elite ya abang dan kakak"
   },
 
   bantu: {
@@ -2677,14 +2689,14 @@ const eliteMenuData = {
   "lapor-pending": {
     title: "Lapor Grup Elite WD Pending",
     data: "",
-    notes: "Mohon bantuannya untuk pengecekan kembali Reff tersebut team dan konfirmasi status final transaksinya team"
+    notes: "Berikut kami sampaikan daftar transaksi yang saat ini masih berstatus Pending, mohon bantuannya team untuk dapat melakukan tindak lanjut (push) kembali agar status final dapat segera diperbarui team"
   },
 
-  saldo: {
-    title: "Lapor Grup Elite Sukses Tapi Saldo Belum Masuk",
-    data: "",
-    notes: "Mohon bantuannya untuk pengecekan transaksi ini team, bukti sudah sukses namun saldonya belum ada masuk ke rekening penerima"
-  }
+saldo: {
+  title: "Lapor Grup Elite WD Pending",
+  data: "",
+  notes: "Berikut kami sampaikan daftar transaksi yang saat ini masih berstatus Pending, mohon bantuannya team untuk dapat melakukan tindak lanjut (push) kembali agar status final dapat segera diperbarui team"
+}
 };
 
 
@@ -2699,6 +2711,18 @@ function storageKey(menu, type) {
 function loadMenu(menu) {
   dataInput.value = localStorage.getItem(storageKey(menu, "data"))
     ?? menuData[menu].data;
+
+  if (
+    menu === "pending" &&
+    localStorage.getItem("vanson_pending_notes_version") !== "2"
+  ) {
+    localStorage.setItem(
+      storageKey("pending", "notes"),
+      menuData.pending.notes
+    );
+
+    localStorage.setItem("vanson_pending_notes_version", "2");
+  }
 
   notesInput.value = localStorage.getItem(storageKey(menu, "notes"))
     ?? menuData[menu].notes;
@@ -2774,8 +2798,22 @@ function loadEliteMenu(menu) {
   eliteDataInput.value = localStorage.getItem(eliteStorageKey(menu, "data"))
     ?? eliteMenuData[menu].data;
 
-  eliteNotesInput.value = localStorage.getItem(eliteStorageKey(menu, "notes"))
-    ?? eliteMenuData[menu].notes;
+  if (
+    menu === "saldo" &&
+    localStorage.getItem("elite_saldo_notes_version") !== "2"
+  ) {
+    localStorage.setItem(
+      eliteStorageKey("saldo", "notes"),
+      eliteMenuData.saldo.notes
+    );
+
+    localStorage.setItem("elite_saldo_notes_version", "2");
+  }
+
+  eliteNotesInput.value = (menu === "pending" || menu === "saldo")
+    ? eliteMenuData[menu].notes
+    : localStorage.getItem(eliteStorageKey(menu, "notes"))
+      ?? eliteMenuData[menu].notes;
 
   eliteEditorTitle.textContent = eliteMenuData[menu].title;
   eliteWorkerArea.style.display = menu === "bantu" ? "block" : "none";
@@ -3030,6 +3068,109 @@ return [
 ].join("\n\n");
 }
 
+
+function formatDataPendingElite(teks, catatan) {
+  const polaTanggal = /^\s*\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\s+\d{1,2}:\d{2}:\d{2}/i;
+
+  const baris = teks.split(/\r?\n/);
+  const awalData = [];
+
+  baris.forEach((b, index) => {
+    if (polaTanggal.test(b)) {
+      awalData.push(index);
+    }
+  });
+
+  if (awalData.length === 0 && teks.trim()) {
+    awalData.push(0);
+  }
+
+  const daftarHasil = [];
+
+  for (let i = 0; i < awalData.length; i++) {
+    const mulai = awalData[i];
+    const selesai = awalData[i + 1] ?? baris.length;
+    const bagian = baris.slice(mulai, selesai).join("\n");
+
+    // Ambil ID dari kolom transaksi
+    let id = "";
+
+    const barisID = bagian.split(/\r?\n/);
+
+    for (let j = 0; j < barisID.length; j++) {
+      const kolom = barisID[j].trim().split(/\t+/);
+
+      if (
+        kolom.length >= 3 &&
+        /^[a-zA-Z0-9_-]{2,50}$/.test(kolom[0].trim()) &&
+        !/^(WDMINI-|MINI-)/i.test(kolom[0].trim())
+      ) {
+        id = kolom[0].trim();
+        break;
+      }
+    }
+
+    // Ambil tanggal
+    const tanggalCocok = bagian.match(
+      /\b\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{4}\b/i
+    );
+
+    const tanggal = tanggalCocok ? tanggalCocok[0] : "";
+
+    // Ambil nominal
+    let nominal = "";
+
+    for (const b of barisID) {
+      const cocok = b.trim().match(
+        /^\d{1,3}(?:[.,]\d{3})+$/
+      );
+
+      if (cocok) {
+        nominal = cocok[0];
+        break;
+      }
+    }
+
+    // Ambil status
+    let status = "";
+
+    if (/\bAPI_ERROR\b/i.test(bagian)) {
+      status = "TRANSFER ERROR";
+    } else if (/\bFAILED\b/i.test(bagian)) {
+      status = "FAILED";
+    } else if (/\bSUCCESS\b/i.test(bagian)) {
+      status = "SUCCESS";
+    } else if (/\bPENDING\b|\bCREATED\b/i.test(bagian)) {
+      status = "PENDING";
+    } else if (/\bPROCESSING\b/i.test(bagian)) {
+      status = "PROCESSING";
+    }
+
+    if (id || nominal || tanggal || status) {
+      daftarHasil.push([
+        "ID : " + id,
+        "Nominal : " + nominal,
+        "Tanggal : " + tanggal,
+        "Status : " + status
+      ].join("\n"));
+    }
+  }
+
+  const isiData = daftarHasil.join("\n\n");
+  const garis = "=".repeat(21);
+
+  let hasil = isiData;
+
+  if (hasil) {
+    hasil += "\n\n" + garis;
+  }
+
+  if (catatan.trim()) {
+    hasil += "\n\n" + catatan.trim();
+  }
+
+  return hasil;
+}
 
 
 
@@ -3488,20 +3629,20 @@ function formatLaporPendingElite(teks, catatan) {
       }
     }
 
-    // Status
-    let status = "";
+// Status
+let status = "";
 
-    if (/\bAPI_ERROR\b/i.test(bagian)) {
-      status = "TRANSFER ERROR";
-    } else if (/\bFAILED\b/i.test(bagian)) {
-      status = "FAILED";
-    } else if (/\bSUCCESS\b/i.test(bagian)) {
-      status = "SUCCESS";
-    } else if (/\bPENDING\b/i.test(bagian)) {
-      status = "PENDING";
-    } else if (/\bPROCESSING\b/i.test(bagian)) {
-      status = "PROCESSING";
-    }
+if (/\bAPI_ERROR\b/i.test(bagian)) {
+  status = "TRANSFER ERROR";
+} else if (/\bFAILED\b/i.test(bagian)) {
+  status = "FAILED";
+} else if (/\bSUCCESS\b/i.test(bagian)) {
+  status = "SUCCESS";
+} else if (/\bPENDING\b|\bCREATED\b/i.test(bagian)) {
+  status = "PENDING";
+} else if (/\bPROCESSING\b/i.test(bagian)) {
+  status = "PROCESSING";
+}
 
     if (ref || nominal || tanggal || status) {
       daftarHasil.push([
@@ -3726,7 +3867,7 @@ eliteCopyBtn.addEventListener("click", () => {
   const catatan = eliteNotesInput.value.trim();
 
   if (eliteCurrentMenu === "pending") {
-    hasil = formatDataPending(hasil, catatan);
+    hasil = formatDataPendingElite(hasil, catatan);
 
 } else if (eliteCurrentMenu === "bantu") {
   hasil = formatDataBantuElite(
@@ -3738,8 +3879,8 @@ eliteCopyBtn.addEventListener("click", () => {
   } else if (eliteCurrentMenu === "lapor-pending") {
     hasil = formatLaporPendingElite(hasil, catatan);
 
-  } else if (eliteCurrentMenu === "saldo") {
-    hasil = formatLaporSaldo(hasil, catatan);
+} else if (eliteCurrentMenu === "saldo") {
+  hasil = formatLaporPendingElite(hasil, catatan);
 
   } else if (catatan) {
     hasil = hasil ? hasil + "\n\n" + catatan : catatan;
