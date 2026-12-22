@@ -10,30 +10,39 @@
 
 
 <style>
-/* =========================================
-   KENDALA WD VANSON
-   MIDNIGHT NAVY - ROYAL BLUE PREMIUM
-========================================= */
+
+
+/* =====================================================
+   AUTO WITHDRAW
+   PREMIUM EXECUTIVE DASHBOARD
+   MIDNIGHT NAVY / ROYAL BLUE
+===================================================== */
 
 :root {
-  --bg: #030b18;
-  --bg-soft: #06152a;
-  --panel: #0a1e35;
-  --panel-light: #102b49;
+  --bg: #0b0d20;
+  --bg-soft: #10142a;
+  --panel: #151a32;
+  --panel-light: #1b2240;
+  --panel-hover: #222b4b;
 
-  --blue: #0878d1;
-  --blue-light: #35b5ff;
-  --cyan: #18c8ff;
+  --blue: #5575f5;
+  --blue-light: #91a8ff;
+  --blue-dark: #3454d1;
 
-  --text: #edf7ff;
-  --muted: #8ba8c5;
+  --white: #f4f6ff;
+  --text: #dce2f5;
+  --muted: #929dbb;
 
-  --border: #1b456c;
-  --red: #ff4b5e;
-  --green: #39ed91;
+  --border: #2a3152;
+  --border-light: #394466;
 
-  --shadow: 0 12px 32px rgba(0, 0, 0, .28);
+  --radius: 14px;
+  --shadow: 0 16px 45px rgba(0, 0, 0, .25);
 }
+
+/* =====================================================
+   RESET & GLOBAL
+===================================================== */
 
 * {
   box-sizing: border-box;
@@ -42,33 +51,28 @@
 }
 
 html {
+  min-height: 100%;
   scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 12px 16px;
-
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-
+  padding: 22px;
+  font-family: Inter, Arial, sans-serif;
   color: var(--text);
-  font-family: 'Inter', Arial, Helvetica, sans-serif;
-
   background:
     radial-gradient(
-      ellipse at 50% -12%,
-      rgba(22, 143, 255, .16),
-      transparent 48%
+      circle at 15% 0%,
+      rgba(72, 91, 190, .15),
+      transparent 32%
     ),
-    linear-gradient(
-      155deg,
-      #030b18,
-      #06152a 55%,
-      #020914
-    );
+    radial-gradient(
+      circle at 90% 90%,
+      rgba(53, 76, 164, .12),
+      transparent 30%
+    ),
+    var(--bg);
 }
 
 button,
@@ -78,923 +82,939 @@ select {
 }
 
 button {
-  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
 }
+
+[hidden] {
+  display: none !important;
+}
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
 
 .shell {
-  width: min(100%, 680px);
+  width: 100%;
+  max-width: 1320px;
+  min-height: calc(100dvh - 44px);
   margin: 0 auto;
-  padding-bottom: 38px;
-  flex-shrink: 0;
 }
 
-/* =========================================
-   HEADER JUDUL VANSON / ELITE
-========================================= */
+/* =====================================================
+   HOME DASHBOARD
+===================================================== */
 
-.hero {
+.home-view {
+  width: 100%;
+  min-height: calc(100dvh - 44px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* HOME HEADER */
+
+.home-header {
+  position: relative;
+  min-height: 205px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 38px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(91, 119, 255, .22),
+      transparent 35%
+    ),
+    linear-gradient(
+      125deg,
+      #202d59 0%,
+      #171f40 48%,
+      #11182f 100%
+    );
+  border: 1px solid #35436d;
+  border-radius: 17px;
+  box-shadow: var(--shadow);
+}
+
+.home-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #91a7ff,
+    #4968e8,
+    #273c91
+  );
+}
+
+.home-header::after {
+  content: "WITHDRAW MANAGEMENT SYSTEM";
+  position: absolute;
+  right: 30px;
+  bottom: 22px;
+  color: rgba(185, 199, 255, .13);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* HOME LOGO */
+
+.home-logo {
+  position: relative;
+  z-index: 1;
+  width: 120px;
+  height: 120px;
+  flex: 0 0 120px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 13px;
-
-  width: 100%;
-  margin: 0 auto;
-  padding: 17px 0 14px;
+  padding: 5px;
+  overflow: hidden;
+  background: #0b1228;
+  border: 1px solid #617ce0;
+  border-radius: 17px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .3);
 }
 
-.hero-gif {
-  flex: 0 0 88px;
-  width: 88px;
-  height: 88px;
-}
-
-.hero-gif img {
-  display: block;
+.home-logo img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: contain;
-
-  filter:
-    drop-shadow(0 3px 5px rgba(0, 0, 0, .65))
-    drop-shadow(0 0 14px rgba(22, 143, 255, .35));
+  border-radius: 12px;
 }
 
-.hero-title {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: left;
+/* HOME BRAND */
+
+.home-heading {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
 }
 
-.hero h1 {
-  color: #f4f9ff;
-  font-size: clamp(20px, 3.5vw, 27px);
-  line-height: 1.3;
+.home-heading h1 {
+  color: var(--white);
+  font-size: clamp(28px, 4vw, 43px);
   font-weight: 900;
-  letter-spacing: .4px;
-
-  text-shadow: 0 2px 6px rgba(0, 0, 0, .65);
+  letter-spacing: 2px;
+  line-height: 1.15;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, .25);
 }
+
+.home-heading h2 {
+  margin-top: 5px;
+  color: #91a8ff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.home-heading p {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 7px 11px;
+  color: #c2cefa;
+  background: rgba(102, 130, 237, .12);
+  border: 1px solid rgba(133, 155, 255, .2);
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+/* HOME DIVIDER */
 
 .title-divider {
   width: 100%;
   height: 1px;
-  margin: 0 auto 16px;
-
+  margin: 22px 0;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(22, 143, 255, .5),
-    rgba(24, 200, 255, .8),
-    rgba(22, 143, 255, .5),
+    var(--blue),
+    rgba(120, 146, 255, .15),
     transparent
   );
 }
 
-/* =========================================
-   PANEL PILIH FITUR
-========================================= */
+/* =====================================================
+   HOME MENU PANEL
+===================================================== */
 
-.feature-panel {
-  position: relative;
-  width: 100%;
-  padding: 0 14px 14px;
-
-  background: linear-gradient(
-    145deg,
-    #0d2945,
-    #081a30
-  );
-
-  border: 1px solid #24527a;
-  border-radius: 11px;
-
-  box-shadow:
-    0 8px 22px rgba(0, 0, 0, .25),
-    inset 0 1px 0 rgba(255, 255, 255, .035);
+.feature-panel,
+.home-panel {
+  min-width: 0;
+  padding: 27px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-/* HEADER PILIH FITUR */
+.home-panel {
+  padding: 30px;
+  background: linear-gradient(
+    145deg,
+    #171e39,
+    #12182f
+  );
+  border-color: #303b60;
+}
 
 .section-heading {
-  position: relative;
-  overflow: hidden;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-
-  min-height: 65px;
-  margin: 0 -14px 13px;
-  padding: 10px 14px;
-
-  background:
-    linear-gradient(
-      115deg,
-      transparent 35%,
-      rgba(65, 170, 255, .12) 50%,
-      transparent 70%
-    ),
-    linear-gradient(
-      120deg,
-      #0b3157,
-      #07569a,
-      #0b3157
-    );
-
-  border: none;
-  border-bottom: 1px solid rgba(80, 175, 255, .4);
-  border-radius: 10px 10px 0 0;
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .12);
+  gap: 15px;
+  margin-bottom: 22px;
 }
 
 .section-heading h2 {
-  margin: 0;
-
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: .4px;
-
-  text-shadow: 0 2px 5px rgba(0, 25, 70, .5);
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .7px;
 }
 
 .section-heading p {
-  display: inline-block;
-  margin: 5px 0 0;
-  padding: 0;
-
-  color: #c9e5ff;
-  font-size: 10px;
-  font-weight: 600;
-
-  background: transparent;
-  border: none;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
 }
 
-/* AREA CARD */
-
-.feature-panel .menu-list {
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+.home-panel .section-heading {
+  padding-bottom: 17px;
+  border-bottom: 1px solid #2b3556;
 }
 
-/* =========================================
-   KARTU MENU FITUR
-========================================= */
+.home-panel .section-heading h2 {
+  font-size: 17px;
+  letter-spacing: 1.2px;
+}
+
+/* =====================================================
+   MENU BUTTON BASE
+===================================================== */
 
 .menu-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
 .menu-btn {
-  position: relative;
+  width: 100%;
   min-width: 0;
-  min-height: 84px;
-
   display: flex;
   align-items: center;
-  gap: 12px;
-
-  padding: 13px;
-  overflow: hidden;
-
-  color: var(--text);
+  gap: 15px;
+  padding: 17px;
   text-align: left;
-
-  background:
-    radial-gradient(
-      circle at top right,
-      rgba(53, 181, 255, .11),
-      transparent 55%
-    ),
-    linear-gradient(145deg, #102d4d, #081b31);
-
-  border: 1px solid rgba(53, 181, 255, .25);
-  border-radius: 10px;
-
-  cursor: pointer;
-
-  box-shadow:
-    0 5px 14px rgba(0, 0, 0, .2),
-    inset 0 1px 0 rgba(255, 255, 255, .04);
-
-  transition: all .22s ease;
-}
-
-/* AKSEN KIRI */
-
-.menu-btn::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 13px;
-  bottom: 13px;
-  width: 3px;
-
-  background: linear-gradient(
-    180deg,
-    #35b5ff,
-    #087bff
-  );
-
-  border-radius: 0 5px 5px 0;
-  box-shadow: 0 0 8px rgba(53, 181, 255, .4);
-}
-
-/* CAHAYA HALUS */
-
-.menu-btn::after {
-  content: "";
-  position: absolute;
-  top: -35px;
-  right: -35px;
-  width: 85px;
-  height: 85px;
-
-  background: radial-gradient(
-    circle,
-    rgba(53, 181, 255, .12),
-    transparent 70%
-  );
-
-  pointer-events: none;
+  color: var(--text);
+  background: #191f3a;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
 }
 
 .menu-btn:hover {
+  background: var(--panel-hover);
+  border-color: var(--blue);
   transform: translateY(-2px);
-  border-color: #35b5ff;
-
-  background: linear-gradient(
-    145deg,
-    #153c63,
-    #0b2746
-  );
-
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, .28),
-    0 0 12px rgba(22, 143, 255, .12);
 }
 
-/* IKON MENU */
+/* MENU ICON */
 
 .menu-icon {
-  position: relative;
-  z-index: 1;
-
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
-
-  display: grid;
-  place-items: center;
-
-  color: #ffffff;
-
-  background: linear-gradient(
-    145deg,
-    #38b6ff,
-    #087bff
-  );
-
-  border: 1px solid #65c9ff;
-  border-radius: 9px;
-
-  box-shadow:
-    0 4px 12px rgba(0, 110, 255, .25),
-    inset 0 1px 3px rgba(255, 255, 255, .18);
-
-  transition: all .22s ease;
-}
-
-.menu-icon svg {
-  width: 19px;
-  height: 19px;
-
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-
-  filter: drop-shadow(0 2px 2px rgba(0, 25, 65, .6));
-}
-
-/* TEKS MENU */
-
-.menu-text {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-}
-
-.menu-text strong {
-  display: block;
-
-  color: #ffffff;
-  font-size: 11px;
-  line-height: 1.5;
-  font-weight: 900;
-  letter-spacing: .2px;
-}
-
-.menu-text small {
-  display: block;
-  margin-top: 5px;
-
-  color: #a9c9e8;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.menu-btn:hover .menu-text small {
-  color: #d5edff;
-}
-
-/* MENU AKTIF - PUTIH SILVER */
-
-.menu-btn.active {
-  background: linear-gradient(
-    145deg,
-    #f1f5f9,
-    #dce4ed
-  );
-
-  border-color: #ffffff;
-
-  box-shadow:
-    inset 3px 0 0 #ffffff,
-    0 5px 16px rgba(0, 0, 0, .25);
-}
-
-.menu-btn.active .menu-icon,
-.menu-btn[aria-current="true"] .menu-icon {
-  color: #ffffff !important;
-
-  background: linear-gradient(
-    145deg,
-    #168fff,
-    #0863c5
-  ) !important;
-
-  border-color: #39a9ff !important;
-
-  box-shadow: 0 0 12px rgba(22, 143, 255, .3);
-}
-
-.menu-btn.active .menu-text strong,
-.menu-btn[aria-current="true"] .menu-text strong {
-  color: #14243a;
-}
-
-.menu-btn.active .menu-text small,
-.menu-btn[aria-current="true"] .menu-text small {
-  color: #52647a;
-}
-
-/* =========================================
-   TOMBOL KEMBALI KE MENU UTAMA
-========================================= */
-
-.back-wrapper {
-  display: flex;
-  justify-content: flex-start;
-  margin: 0 0 16px;
-}
-
-.back-btn {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-
-  min-height: 45px;
-  padding: 5px 15px 5px 6px;
-
-  color: #eaf8ff;
-
-  background: linear-gradient(
-    135deg,
-    #103b64,
-    #071c34
-  );
-
-  border: 1px solid #17639a;
-  border-radius: 9px;
-
-  box-shadow:
-    0 4px 14px rgba(0, 0, 0, .22),
-    inset 0 1px 0 rgba(255, 255, 255, .07);
-
-  cursor: pointer;
-  transition: .22s ease;
-}
-
-.back-icon {
-  width: 33px;
-  height: 33px;
-
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--blue-light);
+  background: rgba(85, 117, 245, .13);
+  border: 1px solid rgba(120, 146, 255, .2);
+  border-radius: 10px;
+}
 
+.menu-icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   border-radius: 8px;
+}
 
+/* MENU TEXT */
+
+.menu-text {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-text strong {
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: .35px;
+}
+
+.menu-text small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   HOME SYSTEM CARDS
+===================================================== */
+
+.home-menu-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-system-card {
+  position: relative;
+  min-height: 125px;
+  padding: 21px;
+  overflow: hidden;
   background: linear-gradient(
-    135deg,
-    #16bafa,
-    #1267d9
+    125deg,
+    #202a4c,
+    #171f3a 65%,
+    #141b34
   );
+  border: 1px solid #354365;
+  border-radius: 13px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .13);
+}
 
-  box-shadow: 0 0 10px rgba(0, 174, 255, .25);
+.home-system-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  width: 3px;
+  height: 70%;
+  background: #6d8cff;
+  border-radius: 0 5px 5px 0;
+}
+
+.home-system-card:hover {
+  background: linear-gradient(
+    125deg,
+    #29375f,
+    #1b274a
+  );
+  border-color: #718cff;
+  box-shadow: 0 12px 28px rgba(48, 76, 174, .18);
+  transform: translateY(-3px);
+}
+
+.home-system-card .menu-icon {
+  width: 55px;
+  height: 55px;
+  flex: 0 0 55px;
+  padding: 5px;
+  background: #101831;
+  border: 1px solid #3e5189;
+  border-radius: 12px;
+}
+
+.home-system-card .menu-icon img {
+  object-fit: contain;
+}
+
+.home-system-card .menu-text {
+  gap: 8px;
+}
+
+.home-system-card .menu-text strong {
+  color: #f5f7ff;
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+
+.home-system-card .menu-text small {
+  max-width: 260px;
+  color: #9eabc9;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.home-card-arrow {
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dce5ff;
+  background: rgba(101, 128, 235, .17);
+  border: 1px solid rgba(126, 151, 255, .25);
+  border-radius: 8px;
+  font-size: 22px;
+}
+
+/* =====================================================
+   HOME FOOTER
+===================================================== */
+
+.home-footer {
+  margin-top: auto;
+  padding: 25px 0 5px;
+  text-align: center;
+  color: #707b9c;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.home-footer span {
+  color: var(--blue-light);
+  font-weight: 800;
+}
+
+/* =====================================================
+   SYSTEM VIEW LAYOUT
+===================================================== */
+
+.system-view {
+  width: 100%;
+  grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  gap: 20px;
+  align-items: start;
+}
+
+.system-view:not([hidden]) {
+  display: grid;
+}
+
+.system-view[hidden] {
+  display: none !important;
+}
+
+/* =====================================================
+   SYSTEM HEADER
+===================================================== */
+
+.system-view .hero {
+  position: relative;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 25px 32px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(63, 119, 255, .23),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      #202e5b,
+      #171f40 65%,
+      #121a33
+    );
+  border: 1px solid #354875;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+
+.system-view .hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #91a7ff,
+    #4968e8
+  );
+}
+
+.system-view .hero::after {
+  content: "WITHDRAW CONTROL CENTER";
+  position: absolute;
+  right: 25px;
+  bottom: 17px;
+  color: rgba(193, 205, 255, .12);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* HEADER GIF */
+
+.system-view .hero-gif {
+  position: relative;
+  z-index: 1;
+  width: 100px;
+  height: 100px;
+  flex: 0 0 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  overflow: hidden;
+  background: #0b1228;
+  border: 1px solid #536db8;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
+}
+
+.system-view .hero-gif img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  border-radius: 9px;
+}
+
+/* HEADER TITLE */
+
+.system-view .hero-title {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding-left: 19px;
+  border-left: 1px solid rgba(146, 166, 255, .3);
+}
+
+.system-view .hero-title h1 {
+  color: #f5f7ff;
+  font-size: clamp(21px, 3vw, 30px);
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: 1.1px;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, .25);
+}
+
+.system-view > .title-divider {
+  display: none;
+}
+
+/* VANSON HEADER */
+
+#vansonView .hero {
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(63, 119, 255, .23),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      #202e5b,
+      #171f40 65%,
+      #121a33
+    );
+  border-color: #354875;
+}
+
+/* ELITE HEADER */
+
+#eliteView .hero {
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(116, 105, 255, .23),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      #292751,
+      #1d1d40 65%,
+      #15182f
+    );
+  border-color: #45416f;
+}
+
+#eliteView .hero::before {
+  background: linear-gradient(
+    180deg,
+    #b5a5ff,
+    #7666e9
+  );
+}
+
+#eliteView .hero-gif {
+  border-color: #7568bd;
+}
+
+/* =====================================================
+   BACK TO HOME BUTTON
+===================================================== */
+
+.back-wrapper {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.back-btn {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 16px;
+  color: var(--text);
+  background: linear-gradient(
+    100deg,
+    #1b2341,
+    #151b34
+  );
+  border: 1px solid #303c61;
+  border-radius: 9px;
+  transition: .2s ease;
+}
+
+.back-btn:hover {
+  color: var(--white);
+  background: #242f52;
+  border-color: #718cff;
+}
+
+.back-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .back-icon svg {
-  width: 19px;
-  height: 19px;
-
+  width: 17px;
+  height: 17px;
   fill: none;
-  stroke: #fff;
+  stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .back-label {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
 }
 
 .back-arrow {
-  margin-left: 5px;
-  color: #20baff;
-  font-size: 20px;
-  font-weight: 800;
-  transition: .2s ease;
+  margin-left: auto;
+  color: var(--blue-light);
+  font-size: 19px;
 }
 
-.back-btn:hover {
-  border-color: #27baff;
-  box-shadow: 0 0 15px rgba(0, 157, 255, .2);
-  transform: translateY(-2px);
+/* =====================================================
+   FEATURE SIDEBAR
+===================================================== */
+
+.system-view > .feature-panel {
+  grid-column: 1;
+  grid-row: 3;
+  width: 100%;
+  min-width: 0;
+  padding: 21px;
 }
 
-.back-btn:hover .back-arrow {
-  transform: translateX(3px);
+.feature-panel .section-heading {
+  margin-bottom: 18px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
 }
 
-.back-btn:active {
-  transform: scale(.97);
+.feature-panel .section-heading h2 {
+  font-size: 15px;
 }
 
-/* =========================================
-   AREA EDITOR
-========================================= */
+.feature-panel .menu-list {
+  gap: 9px;
+}
+
+.system-view .menu-btn {
+  min-height: 65px;
+  padding: 12px;
+  gap: 11px;
+  background: #191f3a;
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+
+.system-view .menu-btn:hover {
+  background: #222b4b;
+  border-color: var(--border-light);
+  transform: translateX(2px);
+}
+
+/* ACTIVE FEATURE */
+
+.system-view .menu-btn.active {
+  color: #18203a;
+  background: #f0f3ff;
+  border-color: #f0f3ff;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .15);
+}
+
+.system-view .menu-btn.active .menu-icon {
+  color: #405fd5;
+  background: #e1e8ff;
+  border-color: #d1dcff;
+}
+
+.system-view .menu-btn.active .menu-text strong {
+  color: #18203a;
+}
+
+.system-view .menu-btn.active .menu-text small {
+  color: #65708e;
+}
+
+/* =====================================================
+   EDITOR PANEL
+===================================================== */
 
 .editor {
-  margin-top: 15px;
-  padding: 21px;
-
-  background: linear-gradient(
-    145deg,
-    #0a203b,
-    #06172c 75%,
-    #041329
-  );
-
-  border: 1px solid #19466f;
-  border-radius: 12px;
-
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, .23),
-    inset 0 1px 0 rgba(255, 255, 255, .025);
+  grid-column: 2;
+  grid-row: 3;
+  width: 100%;
+  min-width: 0;
+  padding: 25px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-/* HEADER EDITOR */
-
 .editor-heading {
-  position: relative;
-  overflow: hidden;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-
-  margin: -21px -21px 18px;
-  padding: 15px 21px;
-
-  background:
-    linear-gradient(
-      115deg,
-      transparent 35%,
-      rgba(65, 170, 255, .12) 50%,
-      transparent 70%
-    ),
-    linear-gradient(
-      120deg,
-      #0b3157,
-      #07569a,
-      #0b3157
-    );
-
-  border: none;
-  border-bottom: 1px solid rgba(80, 175, 255, .4);
-  border-radius: 11px 11px 0 0;
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .12);
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--border);
 }
 
 .editor-heading h3 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  color: #ffffff;
-  font-size: 16px;
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 800;
   line-height: 1.5;
-  font-weight: 800;
-
-  text-shadow: 0 2px 5px rgba(0, 25, 70, .5);
 }
-
-.editor-heading small {
-  display: block;
-  margin-bottom: 6px;
-
-  color: #a9dcff;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.8px;
-}
-
-/* TITIK STATUS */
-
-.editor-heading h3::before {
-  content: "";
-
-  width: 9px;
-  height: 9px;
-  min-width: 9px;
-
-  border-radius: 50%;
-  background: #39ed91;
-  border: 1px solid #aaffb9;
-
-  box-shadow:
-    0 0 5px #39ed91,
-    0 0 12px rgba(57, 237, 145, .65);
-
-  animation: dotHijau 1.5s ease-in-out infinite;
-}
-
-@keyframes dotHijau {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 5px #39ed91, 0 0 12px rgba(57, 237, 145, .6);
-  }
-
-  50% {
-    opacity: .45;
-    box-shadow: 0 0 2px #39ed91;
-  }
-}
-
-/* LABEL EDITOR */
 
 .editor-label {
   display: block;
   margin-bottom: 9px;
-
-  color: #a9c3dc;
-  font-size: 11px;
-  font-weight: 700;
+  color: #aab5d3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
 }
 
-/* =========================================
-   INPUT DAN TEXTAREA
-========================================= */
+/* WORKER SELECT */
 
-textarea,
+.worker-area {
+  margin-bottom: 18px;
+}
+
 select {
   width: 100%;
-  color: #edf7ff;
+  min-height: 45px;
+  padding: 0 13px;
+  color: var(--white);
+  background: #10162c;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color .2s ease;
+}
 
-  background: #041629;
+select:focus {
+  border-color: var(--blue-light);
+}
 
-  border: 1px solid #1b466d;
+select option {
+  color: var(--white);
+  background: #151a32;
+}
+
+/* TEXTAREA */
+
+textarea {
+  width: 100%;
+  min-height: 190px;
+  display: block;
+  padding: 16px;
+  resize: vertical;
+  color: var(--white);
+  background: #0f152b;
+  border: 1px solid var(--border);
   border-radius: 9px;
   outline: none;
-
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
   transition:
     border-color .2s ease,
     box-shadow .2s ease;
 }
 
-textarea {
-  min-height: 155px;
-  resize: vertical;
-  padding: 15px;
-
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-textarea:focus,
-select:focus {
-  border-color: #28aaff;
-
-  box-shadow:
-    0 0 0 3px rgba(22, 143, 255, .1),
-    0 0 15px rgba(22, 143, 255, .08);
-}
-
 textarea::placeholder {
-  color: #718ba5;
+  color: #66718f;
 }
 
-select {
-  height: 43px;
-  padding: 0 12px;
-
-  font-size: 12px;
-  cursor: pointer;
+textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(85, 117, 245, .1);
 }
-
-select option {
-  color: #edf7ff;
-  background: #081a31;
-}
-
-/* =========================================
-   AREA WORKER
-========================================= */
-
-.worker-area {
-  margin-bottom: 17px;
-  padding: 13px;
-
-  background: linear-gradient(
-    135deg,
-    rgba(22, 143, 255, .1),
-    rgba(8, 35, 64, .35)
-  );
-
-  border: 1px solid #19466f;
-  border-radius: 8px;
-}
-
-.worker-area .editor-label {
-  color: #83caff;
-}
-
-/* =========================================
-   TOMBOL COPY DAN RESET
-========================================= */
-
-.button-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-  margin-top: 12px;
-}
-
-.action-btn {
-  position: relative;
-  min-height: 43px;
-  overflow: hidden;
-
-  border: 1px solid transparent;
-  border-radius: 7px;
-
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .5px;
-
-  cursor: pointer;
-
-  transition:
-    transform .22s ease,
-    box-shadow .22s ease,
-    background .22s ease;
-}
-
-/* COPY */
-
-#copyBtn,
-#copyBtn.berhasil,
-#eliteCopyBtn,
-#eliteCopyBtn.berhasil {
-  color: #ffffff !important;
-
-  background: linear-gradient(
-    135deg,
-    #08b8f5,
-    #1169df
-  ) !important;
-
-  border-color: #258fc8;
-
-  box-shadow: 0 5px 18px rgba(0, 143, 255, .23);
-}
-
-#copyBtn:hover,
-#eliteCopyBtn:hover {
-  background: linear-gradient(
-    135deg,
-    #15c3fa,
-    #1b76ec
-  ) !important;
-
-  box-shadow: 0 8px 20px rgba(0, 143, 255, .3);
-}
-
-/* RESET */
-
-#clearBtn,
-#eliteClearBtn {
-  color: #ffffff;
-
-  background: linear-gradient(
-    135deg,
-    #ff4b5e,
-    #c91832
-  );
-
-  border-color: rgba(255, 130, 145, .4);
-
-  box-shadow: 0 5px 18px rgba(255, 40, 60, .2);
-}
-
-#clearBtn:hover,
-#eliteClearBtn:hover {
-  background: linear-gradient(
-    135deg,
-    #ff626f,
-    #e3223d
-  );
-
-  box-shadow: 0 8px 20px rgba(255, 40, 60, .3);
-}
-
-/* HOVER DAN KLIK */
-
-#copyBtn:hover,
-#clearBtn:hover,
-#eliteCopyBtn:hover,
-#eliteClearBtn:hover {
-  transform: translateY(-2px);
-}
-
-#copyBtn:active,
-#clearBtn:active,
-#eliteCopyBtn:active,
-#eliteClearBtn:active {
-  transform: scale(.97);
-}
-
-/* KILAU TOMBOL */
-
-#copyBtn::before,
-#clearBtn::before,
-#eliteCopyBtn::before,
-#eliteClearBtn::before {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -80%;
-
-  width: 45%;
-  height: 200%;
-
-  background: rgba(255, 255, 255, .18);
-  transform: rotate(25deg);
-
-  transition: left .55s ease;
-  pointer-events: none;
-}
-
-#copyBtn:hover::before,
-#clearBtn:hover::before,
-#eliteCopyBtn:hover::before,
-#eliteClearBtn:hover::before {
-  left: 140%;
-}
-
-/* ANIMASI RESET */
-
-#clearBtn.menghapus {
-  animation: efekReset .4s ease;
-}
-
-@keyframes efekReset {
-  0% { transform: scale(1); }
-  40% { transform: scale(.92); }
-  100% { transform: scale(1); }
-}
-
-/* GARIS KILAU */
-
-#copyBtn::after,
-#clearBtn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-
-  width: 18%;
-  height: 100%;
-
-  background: linear-gradient(
-    110deg,
-    transparent,
-    rgba(255, 255, 255, .04),
-    rgba(255, 255, 255, .3),
-    rgba(255, 255, 255, .04),
-    transparent
-  );
-
-  transform: skewX(-20deg);
-  animation: garisTombol 5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-#clearBtn::after {
-  animation-delay: 2.5s;
-}
-
-@keyframes garisTombol {
-  0% { left: -120%; }
-  65%, 100% { left: 150%; }
-}
-
-/* =========================================
-   CATATAN
-========================================= */
 
 .notes-area {
   margin-top: 20px;
-  padding-top: 17px;
-
-  border-top: 1px solid var(--border);
 }
 
 .notes-area textarea {
-  min-height: 76px;
+  min-height: 90px;
 }
 
-.save-info {
-  margin-top: 9px;
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
 
-  color: #7894af;
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.action-btn {
+  min-height: 46px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 17px;
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  transition:
+    transform .2s ease,
+    filter .2s ease,
+    background .2s ease;
+}
+
+.action-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.action-btn:active {
+  transform: scale(.98);
+}
+
+.copy-btn,
+#copyBtn,
+#eliteCopyBtn {
+  color: #fff;
+  background: linear-gradient(
+    110deg,
+    #5575f5,
+    #3454d1
+  );
+  border-color: rgba(135, 158, 255, .25);
+  box-shadow: 0 5px 16px rgba(53, 84, 209, .2);
+}
+
+.clear-btn,
+#clearBtn,
+#eliteClearBtn {
+  color: #d5dbea;
+  background: #252c43;
+  border-color: #39425d;
+}
+
+.clear-btn:hover,
+#clearBtn:hover,
+#eliteClearBtn:hover {
+  background: #303952;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.system-view > footer {
+  grid-column: 1 / -1;
+  padding: 8px 0 3px;
+  text-align: center;
+  color: #707b9c;
   font-size: 10px;
-  line-height: 1.5;
+  letter-spacing: 1.5px;
 }
 
-/* =========================================
-   TOAST / NOTIFIKASI
-========================================= */
+.system-view > footer span {
+  color: var(--blue-light);
+  font-weight: 800;
+}
+
+/* =====================================================
+   TOAST
+===================================================== */
 
 .toast {
   position: fixed;
   left: 50%;
   bottom: 25px;
-  z-index: 20;
-
-  padding: 12px 18px;
-
-  color: #edf7ff;
-  background: #081f3c;
-
-  border: 1px solid #185184;
-  border-radius: 8px;
-
+  z-index: 9999;
+  max-width: calc(100% - 30px);
+  padding: 13px 20px;
+  color: #fff;
+  background: #27375f;
+  border: 1px solid #526ba9;
+  border-radius: 9px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
   font-size: 12px;
-  white-space: nowrap;
-
+  font-weight: 700;
+  text-align: center;
   opacity: 0;
   pointer-events: none;
-
-  transform: translate(-50%, 20px);
-
-  transition:
-    opacity .25s ease,
-    transform .25s ease;
-
-  box-shadow: 0 8px 25px rgba(0, 0, 0, .3);
+  transform: translate(-50%, 12px);
+  transition: .25s ease;
 }
 
 .toast.show {
@@ -1002,1105 +1022,598 @@ select option {
   transform: translate(-50%, 0);
 }
 
-/* =========================================
-   FOOTER
-========================================= */
-
-footer {
-  padding-top: 21px;
-
-  color: #718ba5;
-  text-align: center;
-
-  font-size: 8px;
-  line-height: 1.6;
-  letter-spacing: 1px;
-}
-
-footer span {
-  color: var(--cyan);
-}
-
-/* =========================================
-   SCROLLBAR TEXTAREA
-========================================= */
-
-textarea {
-  scrollbar-width: thin;
-  scrollbar-color: #0c4d80 #020914;
-}
+/* =====================================================
+   SCROLLBAR
+===================================================== */
 
 textarea::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 
 textarea::-webkit-scrollbar-track {
-  background: #020914;
-  border-radius: 5px;
+  background: #10162c;
+  border-radius: 10px;
 }
 
 textarea::-webkit-scrollbar-thumb {
-  background: #0c4d80;
-  border-radius: 5px;
+  background: #3c4d83;
+  border-radius: 10px;
 }
 
 textarea::-webkit-scrollbar-thumb:hover {
-  background: #0d6eae;
+  background: #607bd0;
 }
 
-/* =========================================
-   HOME DASHBOARD
-========================================= */
+/* =====================================================
+   TABLET
+===================================================== */
 
-.home-view {
-  position: relative;
-  isolation: isolate;
-  padding-top: 8px;
+@media (max-width: 900px) {
+  body {
+    padding: 16px;
+  }
+
+  .shell {
+    min-height: calc(100dvh - 32px);
+  }
+
+  .system-view {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .system-view > .feature-panel {
+    padding: 16px;
+  }
+
+  .editor {
+    padding: 20px;
+  }
+
+  .home-header {
+    padding: 25px;
+  }
 }
 
-.home-view::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -35px;
-  left: 50%;
-
-  width: 360px;
-  height: 240px;
-
-  transform: translateX(-50%);
-
-  background: radial-gradient(
-    ellipse,
-    rgba(15, 126, 255, .16),
-    transparent 70%
-  );
-
-  pointer-events: none;
-}
-
-/* HEADER MENU UTAMA */
-
-.home-header {
-  position: relative;
-  overflow: hidden;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 17px;
-
-  min-height: 105px;
-  padding: 12px 16px;
-  margin-bottom: 15px;
-
-  background:
-    radial-gradient(
-      ellipse at 15% 50%,
-      rgba(35, 153, 255, .2),
-      transparent 48%
-    ),
-    linear-gradient(
-      120deg,
-      #0b3157,
-      #07569a 55%,
-      #071d38
-    );
-
-  border: 1px solid #245b88;
-  border-radius: 12px;
-
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, .28),
-    inset 0 1px 0 rgba(255, 255, 255, .08);
-}
-
-/* AKSEN HEADER */
-
-.home-header::after {
-  content: "";
-  position: absolute;
-  right: -65px;
-  top: -90px;
-
-  width: 210px;
-  height: 210px;
-
-  border: 1px solid rgba(100, 195, 255, .13);
-  border-radius: 50%;
-
-  box-shadow:
-    0 0 0 18px rgba(53, 181, 255, .025),
-    0 0 0 38px rgba(53, 181, 255, .018);
-
-  pointer-events: none;
-}
-
-/* LOGO */
-
-.home-logo {
-  position: relative;
-  z-index: 1;
-
-  width: 76px;
-  height: 76px;
-  flex: 0 0 76px;
-
-  display: grid;
-  place-items: center;
-
-  overflow: hidden;
-
-  background: linear-gradient(
-    145deg,
-    #123e68,
-    #071b33
-  );
-
-  border: 1px solid #3988bd;
-  border-radius: 11px;
-
-  box-shadow:
-    0 0 18px rgba(22, 143, 255, .2),
-    inset 0 1px 0 rgba(255, 255, 255, .1);
-}
-
-.home-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-
-  border-radius: inherit;
-
-  filter: drop-shadow(0 0 9px rgba(38, 174, 255, .35));
-}
-
-/* TEKS HEADER */
-
-.home-heading {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  min-width: 0;
-}
-
-.home-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-
-  margin-bottom: 7px;
-
-  color: #69caff;
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.home-status-dot {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 7px;
-
-  background: #39ed91;
-  border-radius: 50%;
-
-  box-shadow: 0 0 9px rgba(57, 237, 145, .8);
-}
-
-.home-heading h1 {
-  color: #ffffff;
-  font-size: clamp(19px, 4vw, 26px);
-  line-height: 1.15;
-  font-weight: 900;
-  letter-spacing: .3px;
-
-  text-shadow: 0 2px 9px rgba(0, 0, 0, .5);
-}
-
-.home-heading h2 {
-  margin-top: 3px;
-
-  color: #38baff;
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: 3px;
-
-  text-shadow: 0 0 15px rgba(22, 143, 255, .25);
-}
-
-.home-heading p {
-  margin-top: 8px;
-
-  color: #a5bfd9;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: .7px;
-}
-
-/* GARIS HOME */
-
-.home-view > .title-divider {
-  margin-bottom: 17px;
-}
-
-/* PANEL MENU UTAMA */
-
-.home-panel {
-  padding: 0 14px 15px;
-
-  background: linear-gradient(
-    145deg,
-    #0c2540,
-    #07172b
-  );
-
-  border-color: #244968;
-}
-
-/* HEADER PANEL HOME */
-
-.home-panel .section-heading {
-  background:
-    linear-gradient(
-      115deg,
-      transparent 35%,
-      rgba(65, 170, 255, .12) 50%,
-      transparent 70%
-    ),
-    linear-gradient(
-      120deg,
-      #0b3157,
-      #07569a,
-      #0b3157
-    );
-
-  border-bottom-color: rgba(80, 175, 255, .4);
-}
-
-.home-panel .section-heading h2 {
-  font-size: 15px;
-  letter-spacing: 1px;
-}
-
-/* LABEL JUMLAH SISTEM */
-
-.home-menu-label {
-  flex-shrink: 0;
-  padding: 7px 10px;
-
-  color: #d8efff;
-  background: rgba(16, 70, 115, .5);
-
-  border: 1px solid rgba(115, 190, 255, .35);
-  border-radius: 6px;
-
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: .6px;
-}
-
-/* LIST HOME */
-
-.home-menu-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-/* KARTU SISTEM */
-
-.home-system-card {
-  min-height: 82px;
-  padding: 11px 13px;
-  gap: 11px;
-
-  border-radius: 10px;
-}
-
-/* IKON SISTEM */
-
-.home-system-card .menu-icon {
-  width: 47px;
-  height: 47px;
-  flex: 0 0 47px;
-
-  border-radius: 10px;
-}
-
-.home-system-card .menu-icon svg {
-  width: 21px;
-  height: 21px;
-}
-
-.home-system-card .menu-icon img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-/* TEKS SISTEM */
-
-.home-system-card .menu-text {
-  flex: 1;
-}
-
-.home-system-card .menu-text strong {
-  font-size: 12px;
-  letter-spacing: .35px;
-}
-
-.home-system-card .menu-text small {
-  margin-top: 4px;
-  font-size: 9px;
-  line-height: 1.5;
-}
-
-/* STATUS SISTEM */
-
-.home-card-status {
-  display: inline-block;
-  margin-top: 7px;
-
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-/* =========================================
-   VANSON - ELECTRIC BLUE
-========================================= */
-
-.home-vanson {
-  background:
-    radial-gradient(
-      circle at 95% 10%,
-      rgba(32, 157, 255, .19),
-      transparent 48%
-    ),
-    linear-gradient(
-      135deg,
-      #103858,
-      #091d34
-    );
-
-  border-color: #2476ad;
-}
-
-.home-vanson::before {
-  background: linear-gradient(
-    180deg,
-    #42c5ff,
-    #087bff
-  );
-
-  box-shadow: 0 0 12px rgba(45, 174, 255, .65);
-}
-
-.home-vanson .menu-icon {
-  color: #ffffff;
-
-  background: linear-gradient(
-    145deg,
-    #36c2ff,
-    #0873df
-  );
-
-  border-color: #73d4ff;
-  box-shadow: 0 4px 15px rgba(0, 133, 255, .3);
-}
-
-.home-vanson .home-card-status {
-  color: #62caff;
-}
-
-.home-vanson .home-card-arrow {
-  color: #55c5ff;
-}
-
-.home-vanson:hover {
-  border-color: #4bc5ff;
-
-  background: linear-gradient(
-    135deg,
-    #164b73,
-    #0b2745
-  );
-
-  box-shadow: 0 8px 22px rgba(0, 133, 255, .16);
-}
-
-/* =========================================
-   ELITE - WHITE PLATINUM
-========================================= */
-
-.home-elite {
-  background:
-    radial-gradient(
-      circle at 95% 10%,
-      rgba(255, 255, 255, .13),
-      transparent 48%
-    ),
-    linear-gradient(
-      135deg,
-      #354252,
-      #182333
-    );
-
-  border-color: #aebdce;
-}
-
-.home-elite::before {
-  background: linear-gradient(
-    180deg,
-    #ffffff,
-    #aebdce
-  );
-
-  box-shadow: 0 0 12px rgba(220, 232, 245, .55);
-}
-
-.home-elite .menu-icon {
-  color: #ffffff;
-
-  background: linear-gradient(
-    145deg,
-    #64788e,
-    #34465c
-  );
-
-  border-color: #aebdce;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, .25);
-}
-
-.home-elite .home-card-status {
-  color: #e2eaf3;
-}
-
-.home-elite .home-card-arrow {
-  color: #ffffff;
-}
-
-.home-elite:hover {
-  border-color: #ffffff;
-
-  background: linear-gradient(
-    135deg,
-    #46576b,
-    #26364a
-  );
-
-  box-shadow: 0 8px 22px rgba(220, 232, 245, .15);
-}
-
-/* PANAH KARTU */
-
-.home-card-arrow {
-  position: relative;
-  z-index: 1;
-
-  margin-left: auto;
-  padding-left: 4px;
-
-  color: #54c3ff;
-  font-size: 30px;
-  line-height: 1;
-  font-weight: 400;
-
-  transition: transform .2s ease;
-}
-
-.home-system-card:hover .home-card-arrow {
-  transform: translateX(4px);
-}
-
-/* FOOTER HOME */
-
-.home-footer {
-  margin-top: 8px;
-  padding-top: 23px;
-
-  color: #718ba5;
-  font-size: 8px;
-  letter-spacing: 1px;
-}
-
-/* =========================================
-   NAVIGASI TAMPILAN
-========================================= */
-
-#homeView:not([hidden]) {
-  min-height: calc(100dvh - 24px);
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.system-view[hidden] {
-  display: none !important;
-}
-
-.system-view:not([hidden]) {
-  display: block;
-}
-
-#homeView .home-footer {
-  margin-top: 8px;
-}
-
-/* =========================================
-   RESPONSIVE TABLET DAN HP
-========================================= */
+/* =====================================================
+   MOBILE
+===================================================== */
 
 @media (max-width: 650px) {
   body {
-    padding: 12px 14px;
+    padding: 12px;
   }
 
-  .hero {
+  .shell,
+  .home-view {
+    min-height: calc(100dvh - 24px);
+  }
+
+  .home-header {
+    min-height: 155px;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .home-logo {
+    width: 82px;
+    height: 82px;
+    flex-basis: 82px;
+  }
+
+  .home-heading h1 {
+    font-size: 25px;
+  }
+
+  .home-heading h2 {
+    font-size: 15px;
+    letter-spacing: 3px;
+  }
+
+  .home-heading p {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .home-header::after {
+    right: 15px;
+    bottom: 12px;
+    font-size: 8px;
+  }
+
+  .home-panel {
+    padding: 19px;
+  }
+
+  .home-menu-list {
+    grid-template-columns: 1fr;
+  }
+
+  .home-system-card {
+    min-height: 100px;
+  }
+
+  .system-view {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .system-view .hero {
+    min-height: 115px;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .system-view .hero-gif {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+  }
+
+  .system-view .hero-title {
+    padding-left: 12px;
+  }
+
+  .system-view .hero-title h1 {
+    font-size: 18px;
+  }
+
+  .system-view .hero::after {
+    right: 12px;
+    bottom: 10px;
+    font-size: 8px;
+  }
+
+  .system-view > .feature-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .system-view .menu-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .system-view .menu-btn {
+    min-height: 78px;
+    align-items: flex-start;
+  }
+
+  .system-view .menu-icon {
+    width: 35px;
+    height: 35px;
+    flex-basis: 35px;
+  }
+
+  .system-view .menu-text strong {
+    font-size: 10px;
+  }
+
+  .system-view .menu-text small {
+    font-size: 9px;
+  }
+
+  .editor {
+    grid-column: 1;
+    grid-row: auto;
+    padding: 19px;
+  }
+
+  .system-view > footer {
+    grid-column: 1;
+  }
+
+  .button-row {
     gap: 9px;
-    padding: 10px 2px 12px;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 420px) {
+  body {
+    padding: 9px;
   }
 
-  .hero-gif {
-    width: 88px;
-    height: 88px;
-    flex: 0 0 88px;
+  .home-header {
+    gap: 12px;
+    padding: 16px;
   }
 
-  .hero-title {
-    flex: 1;
-    min-width: 0;
-    text-align: left;
+  .home-logo {
+    width: 65px;
+    height: 65px;
+    flex-basis: 65px;
   }
 
-  .hero h1 {
-    font-size: clamp(17px, 3.5vw, 24px);
-    line-height: 1.4;
+  .home-heading h1 {
+    font-size: 20px;
   }
 
-  .menu-list {
-    gap: 9px;
+  .home-heading h2 {
+    font-size: 13px;
   }
 
-  .menu-btn {
-    min-height: 76px;
-    padding: 10px;
-    gap: 9px;
+  .home-heading p {
+    font-size: 8px;
   }
 
-  .menu-icon {
-    width: 34px;
-    height: 34px;
-    flex-basis: 34px;
+  .feature-panel,
+  .home-panel {
+    padding: 17px;
   }
 
-  .menu-icon svg {
-    width: 17px;
-    height: 17px;
+  .home-system-card {
+    padding: 15px;
+  }
+
+  .home-system-card .menu-icon {
+    width: 45px;
+    height: 45px;
+    flex-basis: 45px;
+  }
+
+  .system-view .menu-list {
+    grid-template-columns: 1fr;
+  }
+
+  .system-view .menu-btn {
+    min-height: 62px;
+    align-items: center;
+  }
+
+  .system-view .hero {
+    gap: 12px;
+    padding: 13px;
+  }
+
+  .system-view .hero-gif {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+  }
+
+  .system-view .hero-title h1 {
+    font-size: 16px;
   }
 
   .editor {
     padding: 16px;
   }
 
-  .editor-heading {
-    margin: -16px -16px 16px;
-    padding: 14px 16px;
+  .button-row {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
   }
 }
 
-/* =========================================
-   RESPONSIVE HOME
-========================================= */
-
-@media (max-width: 480px) {
-  .home-view {
-    padding-top: 3px;
-  }
-
-.home-header {
-  min-height: 96px;
-  gap: 12px;
-  padding: 10px 11px;
-}
-
-  .home-logo {
-    width: 68px;
-    height: 68px;
-    flex-basis: 68px;
-  }
-
-  .home-eyebrow {
-    font-size: 8px;
-    letter-spacing: 1.2px;
-  }
-
-  .home-heading h1 {
-    font-size: 19px;
-  }
-
-  .home-heading h2 {
-    font-size: 18px;
-  }
-
-  .home-heading p {
-    font-size: 7px;
-    letter-spacing: .3px;
-  }
-
-  .home-system-card {
-    min-height: 78px;
-    padding: 9px;
-    gap: 9px;
-  }
-
-  .home-system-card .menu-icon {
-    width: 40px;
-    height: 40px;
-    flex-basis: 40px;
-  }
-
-  .home-system-card .menu-text strong {
-    font-size: 10px;
-  }
-
-  .home-system-card .menu-text small {
-    font-size: 8px;
-  }
-
-  .home-card-arrow {
-    font-size: 23px;
-  }
-}
-
-/* =========================================
-   RESPONSIVE LAYAR KECIL
-========================================= */
-
-@media (max-width: 360px) {
-  .menu-list {
-    grid-template-columns: 1fr;
-  }
-
-  .menu-btn {
-    min-height: 65px;
-  }
-
-  .hero-gif {
-    width: 78px;
-    height: 78px;
-    flex-basis: 78px;
-  }
-
-  .section-heading {
-    padding-bottom: 12px;
-  }
-
-  .home-header {
-    gap: 9px;
-  }
-
-  .home-logo {
-    width: 62px;
-    height: 62px;
-    flex-basis: 62px;
-  }
-
-  .home-heading h1 {
-    font-size: 17px;
-  }
-
-  .home-system-card {
-    min-height: 70px;
-  }
-}
-
-/* =========================================
-   LAYAR PENDEK
-========================================= */
+/* =====================================================
+   SHORT SCREEN
+===================================================== */
 
 @media (max-height: 650px) {
-  #homeView {
-    justify-content: flex-start;
+  .home-header {
+    min-height: 135px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .home-logo {
+    width: 85px;
+    height: 85px;
+    flex-basis: 85px;
+  }
+
+  .system-view .hero {
+    min-height: 105px;
+  }
+
+  .system-view .hero-gif {
+    width: 65px;
+    height: 65px;
+    flex-basis: 65px;
   }
 }
 
-/* =========================================
-   REDUKSI ANIMASI
-========================================= */
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
   }
 }
-/* =========================================
-   MIDNIGHT EXECUTIVE - LUXURY BLUE
-   HOME DASHBOARD REFINEMENT
-========================================= */
 
-.home-view {
-  max-width: 620px;
-  margin: 0 auto;
+
+/* =====================================================
+   FIX HEIGHT FEATURE PANEL & FOOTER POSITION
+===================================================== */
+
+/* HALAMAN FITUR MEMENUHI TINGGI LAYAR */
+
+.system-view:not([hidden]) {
+  min-height: calc(100dvh - 44px);
+  grid-template-rows: auto auto 1fr auto;
+  align-items: stretch;
 }
 
-.home-view::before {
-  width: 460px;
-  height: 300px;
-  background: radial-gradient(
-    ellipse,
-    rgba(24, 125, 220, .13),
-    transparent 70%
-  );
+/* PANEL PILIH FITUR */
+
+.system-view > .feature-panel {
+  grid-row: 3;
+  height: 100%;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
 }
 
-/* HEADER UTAMA */
+/* JARAK DAN SUSUNAN MENU */
 
-.home-header {
-  min-height: 112px;
-  justify-content: flex-start;
-  gap: 18px;
-  padding: 15px 19px;
-
-  background:
-    linear-gradient(
-      105deg,
-      rgba(28, 91, 145, .22),
-      transparent 65%
-    ),
-    linear-gradient(
-      135deg,
-      #102b46,
-      #091b30 65%,
-      #071426
-    );
-
-  border: 1px solid #315879;
-  border-radius: 13px;
-
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, .28),
-    inset 0 1px 0 rgba(255, 255, 255, .08);
+.system-view > .feature-panel .section-heading {
+  flex: 0 0 auto;
 }
 
-.home-header::after {
-  right: -75px;
-  top: -110px;
-  width: 245px;
-  height: 245px;
-
-  border-color: rgba(113, 183, 235, .13);
-  box-shadow:
-    0 0 0 22px rgba(113, 183, 235, .025),
-    0 0 0 48px rgba(113, 183, 235, .018);
+.system-view > .feature-panel .menu-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-/* LOGO */
+/* TINGGI TOMBOL MENU LEBIH SERAGAM */
 
-.home-logo {
-  width: 78px;
-  height: 78px;
-  flex-basis: 78px;
-
-  background: linear-gradient(
-    145deg,
-    #183b5c,
-    #0a1b2d
-  );
-
-  border: 1px solid #52799b;
-  border-radius: 12px;
-
-  box-shadow:
-    0 5px 16px rgba(0, 0, 0, .25),
-    inset 0 1px 0 rgba(255, 255, 255, .12);
+.system-view > .feature-panel .menu-btn {
+  flex: 1;
+  min-height: 65px;
 }
 
-.home-logo img {
-  filter: none;
+/* EDITOR MENGIKUTI TINGGI SIDEBAR */
+
+.system-view > .editor {
+  grid-row: 3;
+  height: 100%;
+  align-self: stretch;
 }
 
-/* JUDUL */
+/* COPYRIGHT DI PALING BAWAH */
 
-.home-heading h1 {
-  font-size: clamp(20px, 4vw, 26px);
-  letter-spacing: .7px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+.system-view:not([hidden]) {
+  display: grid;
 }
 
-.home-heading h2 {
-  color: #77caff;
-  font-size: 20px;
-  letter-spacing: 3.5px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, .3);
-}
-
-.home-heading p {
-  color: #a9bfd3;
-  letter-spacing: .6px;
-}
-
-/* PANEL MENU */
-
-.home-panel {
-  padding: 0 15px 16px;
-
-  background: linear-gradient(
-    155deg,
-    #0c2036,
-    #081729
-  );
-
-  border: 1px solid #294a68;
-  border-radius: 12px;
-
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, .22),
-    inset 0 1px 0 rgba(255, 255, 255, .035);
-}
-
-/* HEADER PILIH MENU */
-
-.home-panel .section-heading {
-  min-height: 61px;
-  margin-bottom: 15px;
-  padding: 10px 15px;
-
-  background: linear-gradient(
-    110deg,
-    #17436a,
-    #10558a 50%,
-    #123552
-  );
-
-  border-bottom: 1px solid #477da6;
-  border-radius: 11px 11px 0 0;
-}
-
-.home-panel .section-heading h2 {
-  font-size: 15px;
-  letter-spacing: .8px;
-}
-
-.home-panel .section-heading p {
-  color: #c2d9ed;
-}
-
-/* KARTU MENU */
-
-.home-menu-list {
-  gap: 13px;
-}
-
-.home-system-card {
-  min-height: 91px;
-  padding: 13px 15px;
-  gap: 14px;
-
-  border-radius: 11px;
-
-  box-shadow:
-    0 6px 16px rgba(0, 0, 0, .2),
-    inset 0 1px 0 rgba(255, 255, 255, .055);
-
-  transition:
-    transform .22s ease,
-    border-color .22s ease,
-    box-shadow .22s ease;
-}
-
-.home-system-card::before {
-  top: 15px;
-  bottom: 15px;
-  width: 3px;
-}
-
-.home-system-card .menu-icon {
-  width: 48px;
-  height: 48px;
-  flex-basis: 48px;
-  border-radius: 11px;
-}
-
-.home-system-card .menu-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.home-system-card .menu-text strong {
-  font-size: 12px;
-  letter-spacing: .45px;
-}
-
-.home-system-card .menu-text small {
-  color: #b0c4d8;
-  font-size: 9px;
-  line-height: 1.6;
-}
-
-.home-card-status {
-  margin-top: 6px;
-  font-size: 8px;
-  letter-spacing: 1.1px;
-}
-
-.home-card-arrow {
-  font-size: 27px;
-  color: #b5c9dc;
-}
-
-/* VANSON - ROYAL BLUE */
-
-.home-vanson {
-  background:
-    linear-gradient(
-      110deg,
-      rgba(30, 126, 194, .15),
-      transparent 70%
-    ),
-    linear-gradient(
-      135deg,
-      #123a5d,
-      #0a2037
-    );
-
-  border-color: #376c95;
-}
-
-.home-vanson .menu-icon {
-  background: linear-gradient(
-    145deg,
-    #42baff,
-    #0875cf
-  );
-
-  border-color: #83d5ff;
-  box-shadow: 0 4px 13px rgba(0, 133, 255, .24);
-}
-
-.home-vanson .home-card-status,
-.home-vanson .home-card-arrow {
-  color: #80d0ff;
-}
-
-.home-vanson:hover {
-  transform: translateY(-3px);
-  border-color: #6ac9ff;
-
-  box-shadow:
-    0 10px 23px rgba(0, 0, 0, .27),
-    0 0 16px rgba(36, 150, 225, .12);
-}
-
-/* ELITE - PLATINUM SILVER */
-
-.home-elite {
-  background:
-    linear-gradient(
-      110deg,
-      rgba(196, 211, 226, .1),
-      transparent 70%
-    ),
-    linear-gradient(
-      135deg,
-      #344456,
-      #182536
-    );
-
-  border-color: #73879c;
-}
-
-.home-elite .menu-icon {
-  background: linear-gradient(
-    145deg,
-    #71869b,
-    #34485d
-  );
-
-  border-color: #aebdce;
-  box-shadow: 0 4px 13px rgba(0, 0, 0, .25);
-}
-
-.home-elite .home-card-status,
-.home-elite .home-card-arrow {
-  color: #d5e0eb;
-}
-
-.home-elite:hover {
-  transform: translateY(-3px);
-  border-color: #d4e0eb;
-
-  box-shadow:
-    0 10px 23px rgba(0, 0, 0, .28),
-    0 0 15px rgba(210, 225, 240, .09);
-}
-
-/* FOOTER */
-
-.home-footer {
-  padding-top: 22px;
-  color: #738ba4;
-  letter-spacing: 1.2px;
-}
-
-.home-footer span {
-  color: #79bfe9;
+.system-view > footer {
+  grid-row: 4;
+  align-self: end;
+  width: 100%;
+  margin-top: auto;
+  padding: 12px 0 5px;
+  text-align: center;
 }
 
 /* RESPONSIVE */
 
-@media (max-width: 480px) {
-  .home-header {
-    min-height: 99px;
-    gap: 12px;
-    padding: 11px 12px;
+@media (max-width: 650px) {
+  .system-view:not([hidden]) {
+    min-height: calc(100dvh - 24px);
+    grid-template-rows: auto auto auto auto auto;
+    align-items: stretch;
   }
 
-  .home-logo {
-    width: 68px;
-    height: 68px;
-    flex-basis: 68px;
+  .system-view > .feature-panel {
+    grid-row: auto;
+    height: auto;
+    min-height: 0;
   }
 
-  .home-system-card {
-    min-height: 83px;
-    padding: 11px;
-    gap: 11px;
+  .system-view > .feature-panel .menu-list {
+    flex: initial;
+    justify-content: flex-start;
   }
 
-  .home-system-card .menu-icon {
-    width: 43px;
-    height: 43px;
-    flex-basis: 43px;
+  .system-view > .feature-panel .menu-btn {
+    flex: initial;
+    min-height: 62px;
+  }
+
+  .system-view > .editor {
+    grid-row: auto;
+    height: auto;
+  }
+
+  .system-view > footer {
+    grid-row: auto;
+    margin-top: auto;
+    padding-top: 20px;
+    padding-bottom: 5px;
   }
 }
 
-@media (max-width: 360px) {
-  .home-header {
-    gap: 9px;
-    padding: 10px;
-  }
 
-  .home-logo {
-    width: 61px;
-    height: 61px;
-    flex-basis: 61px;
-  }
+/* =====================================================
+   DIFFERENT HEADER COLORS
+   VANSON / ELITE / HOME
+===================================================== */
 
-  .home-system-card {
-    min-height: 77px;
-  }
+/* HEADER VANSON — ROYAL BLUE */
+
+#vansonView .hero {
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(57, 143, 255, .30),
+      transparent 38%
+    ),
+    linear-gradient(
+      120deg,
+      #123b72 0%,
+      #102c55 48%,
+      #0c1c39 100%
+    ) !important;
+  border: 1px solid #2864a7;
+}
+
+#vansonView .hero::before {
+  background: linear-gradient(
+    180deg,
+    #72c5ff,
+    #2685ed,
+    #1552b2
+  ) !important;
+}
+
+#vansonView .hero-title {
+  border-left-color: rgba(126, 198, 255, .5);
+}
+
+#vansonView .hero-gif {
+  background: #0b2344;
+  border-color: #3989d5;
+}
+
+/* HEADER ELITE — ROYAL PURPLE */
+
+#eliteView .hero {
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(166, 111, 255, .30),
+      transparent 38%
+    ),
+    linear-gradient(
+      120deg,
+      #40236f 0%,
+      #291c50 48%,
+      #191630 100%
+    ) !important;
+  border: 1px solid #69459c;
+}
+
+#eliteView .hero::before {
+  background: linear-gradient(
+    180deg,
+    #d1a7ff,
+    #9861ed,
+    #6436bb
+  ) !important;
+}
+
+#eliteView .hero-title {
+  border-left-color: rgba(202, 163, 255, .5);
+}
+
+#eliteView .hero-gif {
+  background: #21163c;
+  border-color: #986bd2;
+}
+
+/* HEADER UTAMA - DEEP NAVY PREMIUM */
+.home-header {
+  background:
+    radial-gradient(
+      ellipse at 90% 50%,
+      rgba(35, 130, 190, .18),
+      transparent 55%
+    ),
+    linear-gradient(
+      115deg,
+      #102b49 0%,
+      #10243e 52%,
+      #111a32 100%
+    ) !important;
+
+  border: 1px solid #294b6b !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.045),
+    0 10px 28px rgba(0,0,0,.16);
+}
+
+/* Logo utama */
+.home-logo {
+  border-color: rgba(100, 175, 220, .55) !important;
+  box-shadow: 0 0 18px rgba(35, 145, 210, .12);
+}
+/* =========================================
+   MINIMALIST CORPORATE PREMIUM HEADER
+========================================= */
+
+#vansonView .hero,
+#eliteView .hero,
+.home-header {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Bidang geometris di sisi kanan */
+#vansonView .hero::after,
+#eliteView .hero::after,
+.home-header::after {
+  content: "";
+  position: absolute;
+  top: -55%;
+  right: 5%;
+  width: 230px;
+  height: 210%;
+  transform: rotate(32deg);
+  pointer-events: none;
+  z-index: 0;
+
+  background: rgba(255,255,255,.025);
+  border-left: 1px solid rgba(255,255,255,.12);
+  border-right: 1px solid rgba(255,255,255,.07);
+  box-shadow: 18px 0 35px rgba(0,0,0,.06);
+}
+
+/* Aksen cahaya lembut */
+#vansonView .hero,
+#eliteView .hero,
+.home-header {
+  background-blend-mode: normal;
+}
+
+#vansonView .hero > *,
+#eliteView .hero > *,
+.home-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ELITE - SAME ROYAL BLUE AS VANSON */
+#eliteView .hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(57, 143, 255, .30), transparent 38%),
+    linear-gradient(120deg, #123b72 0%, #102c55 48%, #0c1c39 100%) !important;
+
+  border: 1px solid #2864a7 !important;
+}
+
+/* Aksen biru */
+#eliteView .hero::before {
+  background: linear-gradient(
+    180deg,
+    #72c5ff,
+    #2685ed,
+    #1552b2
+  ) !important;
+}
+
+/* Logo GIF */
+#eliteView .hero-gif {
+  background: #0b2344 !important;
+  border-color: #3989d5 !important;
 }
 
 </style>
